@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dampftbeidir Intranet – Prototyp</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Klickbarer Prototyp eines Firmen-Intranets für Filialen im E-Zigaretten-Fachhandel. Man wechselt die Rolle (Manager, Filialleitung, Verkäufer, Neu) und erlebt Aufgaben wie Preisänderungen, Neuheiten, Umlagerungen, ein Produkt-Lexikon mit Vergleich, Vorschläge zum Intranet mit Antwort vom Büro, Bestand mit Formeln, Filial-Übersicht, Abläufe und Einführung. Dunkles App-Design mit Magenta-Akzent, Seitenleiste am PC und Tab-Leiste am Handy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b8237f'/%3E%3Ctext x='16' y='21' font-size='11' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3Edbd%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Schrift lädt im Hintergrund und blockiert das Anzeigen nicht. Im echten Intranet selbst ausliefern (Datenschutz, siehe docs/audit-nachher.md). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1f5,#0c1018);--sf:light-dark(#ffffff,#141a25);--sf2:light-dark(#ebe7ef,#1b2230);--ln:light-dark(#ddd7e3,#263043);--ink:light-dark(#1b1622,#e8ebf1);--mu:light-dark(#5f5869,#9aa3b2);--br:#b8237f;--pk:light-dark(#9c1a5c,#f07ac0);--ok:light-dark(#1d7444,#72d49c);--wa:light-dark(#7a4d00,#f0c062);--bd:light-dark(#b0281f,#ff9b9b);--in:light-dark(#0e5c82,#7fd0f0);--r1:light-dark(#0e5c82,#7fd0f0);--r2:light-dark(#9c1a5c,#f07ac0);--r3:light-dark(#1d7444,#72d49c);--r4:light-dark(#7a4d00,#f0c062);--or:light-dark(#b84a00,#ff8a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pk);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0;font-weight:700}h2{font-size:19px;line-height:1.25;margin:0}h3{font-size:16px;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+:focus{scroll-margin-top:90px;scroll-margin-bottom:24px}
+@media(max-width:860px){:focus{scroll-margin-top:130px;scroll-margin-bottom:90px}}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:60;background:var(--br);color:#fff;padding:12px 16px;border-radius:10px;font-weight:600}.skip:focus{top:12px;text-decoration:none}
+main p a:not(.btn),main .note a:not(.btn),main .sub a:not(.btn),main .small a:not(.btn){text-decoration:underline;text-underline-offset:2px}
+.tick{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;margin:-9px;cursor:pointer;color:inherit}.tick[disabled]{cursor:default}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mu);font-size:12px}.stack td:empty{display:none}}
+</style>
+<style>
+.card.idea{gap:0;padding:0;overflow:hidden;transition:border-color .15s}
+.idea:hover,.idea[open]{border-color:color-mix(in srgb,var(--or) 70%,var(--ln))}
+.idea summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;list-style:none;min-height:56px;padding:12px 16px 12px 20px}
+.idea summary::-webkit-details-marker{display:none}
+.idea summary:focus-visible{outline-offset:-3px}
+.arr{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:var(--or);font-weight:600;font-size:14px;white-space:nowrap}
+.arr i{width:40px;height:40px;border-radius:99px;display:grid;place-items:center;background:color-mix(in srgb,var(--or) 16%,transparent);border:2px solid var(--or);box-shadow:0 0 14px color-mix(in srgb,var(--or) 55%,transparent)}
+.arr svg{width:20px;height:20px;stroke:var(--or);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.idea[open] .arr svg{transform:rotate(90deg)}
+.idea .bd2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 24px;padding:4px 20px 20px;border-top:1px solid var(--ln);padding-top:16px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:light-dark(#fff,#1a0d00);font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;box-shadow:0 0 16px color-mix(in srgb,var(--or) 50%,transparent)}
+.cta:hover{text-decoration:none;filter:brightness(1.08)}
+.cta svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.arr .al{display:none}}
+.pic{border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--sf2),color-mix(in srgb,var(--sf2) 70%,var(--bg)));aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.pic img,.pic svg{width:100%;height:100%;object-fit:contain;display:block}
+.pic .cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mu);background:color-mix(in srgb,var(--sf) 85%,transparent);padding:2px 8px;border-radius:99px}
+.pic.miss{border:2px dashed var(--wa);background:color-mix(in srgb,var(--wa) 8%,transparent);text-align:center;padding:16px;color:var(--wa);font-size:14px}
+.th{width:56px;height:56px;flex:none;border-radius:10px;aspect-ratio:1}
+.th .cap{display:none}.th.miss{padding:4px;font-size:10px;border-width:1.5px}
+.av{display:inline-grid;place-items:center;border-radius:99px;background:var(--br);color:#fff;font-weight:700;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+a.who{display:flex;align-items:center;gap:10px;color:var(--mu);border-radius:12px;padding:4px 8px}a.who:hover{background:var(--sf2);text-decoration:none}
+.sw{position:relative;width:52px;height:30px;flex:none;border-radius:99px;background:var(--ln);border:0;cursor:pointer;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:99px;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.prow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--ln);min-height:56px}.prow:first-of-type{border-top:0}
+html.big body{zoom:1.12}
+.mi svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.topin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 20px;max-width:1440px;margin:0 auto}
+.logo{font-weight:700;font-size:19px;white-space:nowrap}.logo b{color:var(--pk);font-weight:700}
+.roles{display:flex;gap:4px;padding:4px;background:var(--sf2);border-radius:12px;flex-wrap:wrap}
+.roles span{font-size:13px;color:var(--mu);align-self:center;padding:0 6px}
+.roles button{border:0;background:none;border-radius:9px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:14px;color:var(--mu)}
+.roles button[aria-pressed=true]{background:var(--br);color:#fff;font-weight:600}
+.who{margin-left:auto;font-size:13px;color:var(--mu);text-align:right;line-height:1.3}
+.who strong{color:var(--ink);font-weight:600}
+.theme{border:1px solid var(--ln);background:var(--sf);border-radius:10px;min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}.theme svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}.theme[aria-pressed=true]{border-color:var(--pk)}
+@media(max-width:1180px){.top .who{display:none}.topin .theme{margin-left:auto}}@media(min-width:861px) and (max-width:1180px){.theme .tl{display:none}}
+@media(max-width:860px){.theme{margin-left:auto;order:1}.roles{order:2}.who{display:none}.roles{width:100%}.roles button{flex:1;padding:8px 6px}.roles span{display:none}}
+</style>
+<a class="skip" href="#main" data-act="skip">Zum Inhalt springen</a>
+<header class="top"><div class="topin">
+  <div class="logo">dampft<b>beidir</b></div>
+  <div class="roles" role="group" aria-label="Ansicht als">
+    <span>Ansicht als</span>
+    <button data-act="role" data-arg="mgr" id="r-mgr">Manager</button>
+    <button data-act="role" data-arg="lead" id="r-lead">Filialleitung</button>
+    <button data-act="role" data-arg="sell" id="r-sell">Verkäufer</button>
+    <button data-act="role" data-arg="new" id="r-new">Neu</button>
+  </div>
+  <a class="who" id="who" href="#profil" aria-label="Mein Profil"></a>
+  <button class="theme" id="theme" data-act="theme" aria-pressed="false" aria-label="Helles Design"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tl">Helles Design</span></button>
+</div></header>
+
+<style>
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.side{position:sticky;top:73px;align-self:start;height:calc(100vh - 73px);padding:18px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--ln)}
+.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:var(--ink);font-size:15px;min-height:44px}
+.side a:hover{background:var(--sf2);text-decoration:none}.side a[aria-current=page]{background:color-mix(in srgb,var(--br) 18%,transparent);color:var(--pk);font-weight:600}
+.side svg,.tabs svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+.nl{flex:1 1 auto;hyphens:manual;overflow-wrap:break-word}.cnt{flex:none;margin-left:auto;font-size:12px;font-weight:700;background:var(--br);color:#fff;border-radius:99px;padding:1px 8px}
+.sep{height:1px;background:var(--ln);margin:10px 8px}
+main:focus{outline:none}
+main{padding:28px clamp(16px,3vw,40px) 120px;display:flex;flex-direction:column;gap:22px;max-width:1160px;width:100%}
+.tabs{display:none}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.tabs a,.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mu);background:none;border:0;padding:6px 2px;min-height:48px;position:relative;cursor:pointer}.tabs [aria-current=page]{color:var(--pk)}.tabs .cnt{position:absolute;top:2px;left:55%;font-size:10px;padding:0 5px}}
+</style>
+<div class="shell">
+<nav class="side" aria-label="Hauptnavigation" id="side"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<nav class="tabs" aria-label="Navigation" id="tabs"></nav>
+
+<style>
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sub{color:var(--mu);font-size:14px;margin:6px 0 0}
+.small{font-size:13px;color:var(--mu)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--c,var(--pk)) 16%,transparent);color:var(--c,var(--pk))}
+.btn{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:15px}
+.btn:hover{border-color:var(--mu)}.btn.p{background:var(--br);border-color:var(--br);color:#fff;font-weight:600}
+.btn.on{border-color:var(--c,var(--pk));background:color-mix(in srgb,var(--c,var(--pk)) 16%,var(--sf));font-weight:600}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.in{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mu)}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}
+.li:first-of-type{border-top:0}
+.box{width:20px;height:20px;border:2px solid var(--mu);border-radius:5px;flex:none;display:grid;place-items:center}
+.box.d{background:var(--ok);border-color:var(--ok)}.box.d::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.bar{height:8px;background:var(--sf2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.note{border-left:3px solid var(--c,var(--in));padding:10px 14px;background:color-mix(in srgb,var(--c,var(--in)) 9%,transparent);border-radius:0 10px 10px 0;font-size:15px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-size:13px;color:var(--mu);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tw{border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.big{font-size:32px;font-weight:700;line-height:1}
+.seg{display:flex;gap:20px;border-bottom:1px solid var(--ln);flex-wrap:wrap}.seg a{padding:10px 2px;color:var(--mu);border-bottom:2px solid transparent;min-height:44px;display:flex;align-items:center}.seg a[aria-current=page]{color:var(--ink);border-color:var(--pk);font-weight:600}.seg a:hover{text-decoration:none;color:var(--ink)}
+.f12{font-size:12px}.ok{color:var(--ok)}.wa{color:var(--wa)}.bd{color:var(--bd)}
+.feat{background:var(--br);color:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.feat a.btn{background:#fff;color:#86155a;border:0;font-weight:600;display:inline-flex;align-items:center}
+.feat p{margin:4px 0 0;opacity:.92;font-size:15px}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:start;padding:10px 0;border-top:1px solid var(--ln)}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.ib{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--sf);border:1px solid color-mix(in srgb,var(--br) 45%,var(--ln));border-radius:14px;padding:12px 14px}
+.ib .ic{width:36px;height:36px;border-radius:9px;background:var(--br);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;counter-increment:s}.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:99px;background:var(--br);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.vs{display:flex;flex-direction:column;gap:8px;padding:16px 0 4px;border-top:1px solid var(--ln)}
+.vsm{background:var(--sf2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.vlog summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-size:13px}.vlog ul{margin:0;padding-left:18px;font-size:13px;color:var(--mu)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.ov .card{width:min(520px,100%);max-height:90vh;overflow:auto}
+.ov.sheet{place-items:end center;padding:0}
+.ov.sheet .card{width:100%;max-width:560px;border-radius:22px 22px 0 0;border-bottom:0;padding:8px 14px calc(18px + env(safe-area-inset-bottom));gap:6px;animation:sheetup .22s ease-out}
+@keyframes sheetup{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:42px;height:5px;border-radius:99px;background:var(--ln);margin:2px auto 4px}
+.mrow{display:flex;align-items:center;gap:14px;padding:10px 8px;min-height:60px;border-radius:14px;color:var(--ink);font-size:16px;font-weight:500}
+.mrow:hover{background:var(--sf2);text-decoration:none}
+.mrow[aria-current=page]{background:color-mix(in srgb,var(--br) 14%,transparent);color:var(--pk)}
+.mrow .mi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--br) 16%,transparent);color:var(--pk);flex:none}
+.mrow .mi svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mrow .ch{width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2.2;flex:none}
+.mrow .cnt{margin-left:0}
+.pic.big{aspect-ratio:auto;height:clamp(190px,30vw,290px)}
+</style>
+<div id="ov"></div>
+<div id="say" class="sr" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='dbd-proto-v1';
+/* Vorschläge zum Intranet und zum Betrieb (Beispiele aus anderen Filialen) */
+const VS0=[
+ {id:'v1',cat:'intranet',t:'Bestand der anderen Filialen in der Suche zeigen',d:'Wenn etwas bei uns aus ist, rufe ich jede Filiale einzeln an. Besser: in der Suche sehen, wo es noch da ist.',page:'#bestand',pt:'Bestand',by:'Filiale Straubing (Verkäufer)',date:'08.12.2026',st:'geplant',ans:'Gute Idee – kommt mit der Schnellsuche am Tresen.',plus:5,log:[['08.12.2026','eingereicht'],['10.12.2026','geplant (Büro)']]},
+ {id:'v2',cat:'ablauf',t:'Schichtübergabe als kurze Notiz',d:'Was die Frühschicht der Spätschicht sagen will, steht heute auf einem Zettel an der Kasse. Eine kurze Notiz auf „Heute“ wäre besser.',page:'',pt:'',by:'Filiale Ingolstadt (Filialleitung)',date:'11.12.2026',st:'neu',ans:'',plus:2,log:[['11.12.2026','eingereicht']]},
+ {id:'v3',cat:'wissen',t:'Pudo-Bag-Anleitung als Text mit Schritten',d:'Im Wissen gibt es nur ein Foto. Neue wissen nicht, was zu tun ist.',page:'',pt:'',by:'Filiale Landshut (Verkäufer)',date:'02.12.2026',st:'umgesetzt',ans:'Die Anleitung mit 4 Schritten steht jetzt im Wissen.',plus:3,log:[['02.12.2026','eingereicht'],['03.12.2026','wird geprüft (Büro)'],['05.12.2026','umgesetzt (Büro)']]},
+ {id:'v4',cat:'laden',t:'Zweiter Liquid-Aufsteller an der Kasse',d:'Der Aufsteller ist ständig leer gekauft.',page:'',pt:'',by:'Filiale Nittenau (Filialleitung)',date:'05.12.2026',st:'abgelehnt',ans:'An der Kasse ist laut Ladenbau kein Platz. Wir schauen es uns beim Umbau im Frühjahr wieder an.',plus:1,log:[['05.12.2026','eingereicht'],['09.12.2026','abgelehnt (Büro)']]}
+];
+const DEF={role:'lead',vs:VS0,vsf:'',vsDraft:{cat:'intranet',t:'',d:'',page:'',pt:''},vsAns:{},vsErr:'',vsErrId:'',chk:{0:1,4:1},dec:{},why:{},read:{},rel:{oxva:false},pflicht:{nm:true},days:30,tips:[{p:'elfa',t:'Ältere Kunden fragen oft, ob man das Gerät „anmachen“ muss – direkt zeigen, dass es beim Ziehen startet.',by:'Verkauf Ingolstadt',ok:true}],asks:[],ack:'',ackQ:'',ackA:'',um:{qty:9,why:'',packed:false,recv:null,got:9},extra:[],onb:{step:0,shop:'Regensburg',done:{}},ib:true,calc:{sold:62,days:30,stock:20,target:45},q:'',sel:'elfneu',ca:'elfa',cb:'oxva',bq:'',gq:'',edits:{nex:{short:'Fertiges Nikotinsalz-Liquid, fruchtig-frisch – einfach einfüllen, kein Mischen.',who:'Besitzer von Pod-Geräten zum Befüllen, die fruchtige Sorten mögen – oft Umsteiger vom Einweg.',args:[['Fertig gemischt','Kein Mischen nötig.'],['Beliebte Sorte','In den Top 5 bei uns.'],['Passt zu Oxva Xlim','Direkt mit den 0,8-Ohm-Pods anbieten.']],obj:[['Ist mir das zu süß?','Eine frischere Sorte daneben zeigen.']],by:'Filiale Ingolstadt (Verkäufer)',d:'13.12.2026',st:'review'}},over:{},editing:null};
+let S;try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const ROLES={mgr:{n:'Manager / Büro',who:'Büro Neutraubling',c:'var(--r1)'},lead:{n:'Filialleitung',who:'Rene · Filiale Regensburg',c:'var(--r2)'},sell:{n:'Verkäufer',who:'Verkauf · Filiale Regensburg',c:'var(--r3)'},new:{n:'Neu in Einarbeitung',who:'Woche 1 · Filiale Regensburg',c:'var(--r4)'}};
+const SYS={n:'System',c:'var(--mu)'};
+const chipR=k=>{const r=ROLES[k]||SYS;return `<span class="chip" style="--c:${r.c}">${r.n}</span>`};
+
+const ICON={profil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>',heute:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',aufgaben:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',lexikon:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/>',bestand:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/>',filialen:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-5h6v5M4 12h16"/>',ablaeufe:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6h4a3 3 0 013 3v.5M8.5 18h4a3 3 0 003-3v-.5"/>',einfuehrung:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c3 2 7 2 10 0v-5.5"/>',ideen:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0012 3z"/>',vorschlaege:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',mehr:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* ---------- Daten ---------- */
+const FIL=['Regensburg','Ingolstadt','Straubing','Landshut','Nittenau','Neutraubling'];
+const ART=[
+ {id:'shot',cat:'Mischen|Nikotin Shots',n:'dampftbeidir – Der Nikotinsalz Shot 20mg/ml',nr:'10176',d:[[20,62],[64,48],[6,35],[40,22],[12,10],[30,28]]},
+ {id:'nshot',n:'dampftbeidir – Der Nikotinshot 20mg/ml',nr:'20778',d:[[18,47],[50,40],[30,25],[8,30],[10,8],[22,20]]},
+ {id:'rasp',n:'Elf Bar Elfa Ersatzpods – Raspberry Peach',nr:'30311',d:[[9,6],[2,14],[14,4],[6,6],[0,3],[8,5]]},
+ {id:'ox8',n:'Oxva Xlim Pro Pods 3ml 0,8 Ohm',nr:'29876-002',d:[[11,6],[4,9],[15,3],[5,4],[6,2],[3,6]]},
+ {id:'ovd',n:'dampftbeidir Overdosed Aroma – Pfirsich Maracuja',nr:'28844',d:[[30,5],[6,9],[3,8],[10,3],[4,1],[5,4]]},
+ {id:'base',cat:'Mischen|Base',n:'dampftbeidir – 40ml Base 50/50',nr:'23570',d:[[7,6],[20,12],[4,9],[12,6],[6,3],[9,5]]},
+ {id:'cherry',n:'Elf Bar Elfa Ersatzpods – Cherry Candy',nr:'10171',d:[[0,3],[5,6],[3,2],[4,3],[2,1],[6,4]]},
+ {id:'lh',n:'Beispiel-Liquid ohne Verkauf',nr:'–',d:[[6,0],[2,1],[3,0],[1,1],[2,0],[1,0]]}
+];
+const TOP=[['dampftbeidir – Der Nikotinsalz Shot 20mg/ml',62],['dampftbeidir – Der Nikotinshot 20mg/ml',47],['Nex Liq Nikotinsalz – Kiwi Passionfruit Lime',11],['Grabit Nex Elfa Pods – Passion Fruit Lychee',9],['Elfliq Nikotinsalz – Pineapple Coconut',7]];
+const PRICES=[['dampftbeidir – Der Nikotinsalz Shot 20mg/ml','10176',24,'Tresen links','3,90 €','4,20 €',1],['dampftbeidir – Der Nikotinshot 20mg/ml','20778',18,'Tresen links','2,90 €','3,20 €',1],['Nex Liq Nikotinsalz – Kiwi Passionfruit Lime 20mg/ml','29012-003',6,'Liquids · B2','5,90 €','4,90 €',0],['Elf Bar Elfa Ersatzpods – Raspberry Peach','30311',9,'Pods · Vitrine 1','8,90 €','7,90 €',0],['Elf Bar Elfa Ersatzpods – Cherry Candy','10171',0,'Pods · Vitrine 1','8,90 €','7,90 €',0],['Oxva Xlim Pro Pods 3ml 0,8 Ohm','29876-002',11,'Zubehör · C1','11,90 €','12,90 €',1],['dampftbeidir – 40ml Base 50/50','23570',7,'Basen · A4','4,50 €','4,90 €',1]];
+const NEW=[
+ {id:'elfneu',cat:'Pod Systeme|Elfbar',n:'Elf Bar – neues Pod-Gerät',brand:'Elf Bar',since:'12.12.',sold:36,models:3,info:'Pod-System mit Fertig-Pods, Nachfolger eines Modells, das du schon führst.',votes:[['Ingolstadt','yes',4],['Straubing','yes',2],['Landshut','no',0,'Elf-Bar-Geräte laufen bei uns kaum.'],['Nittenau','later',0],['Neutraubling','yes',3]]},
+ {id:'oxva2',n:'Oxva Xlim – neue Version',brand:'Oxva',since:'10.12.',sold:14,models:2,info:'Nachfüllbares Pod-System. Passende Pods (0,8 und 0,6 Ohm) hast du schon.',card:'oxva',votes:[['Ingolstadt','yes',3],['Straubing','no',0,'Oxva-Pods liegen bei uns schon zu viel.'],['Landshut','yes',2],['Nittenau','later',0],['Neutraubling','yes',2]]},
+ {id:'nm',n:'Neue Marke – Einweg-Alternative',brand:'neue Marke',since:'09.12.',sold:0,models:0,info:'Marke ist neu bei uns – noch keine Verkaufszahlen.',votes:[['Ingolstadt','later',0],['Straubing','no',0,'Kein Platz in der Vitrine.'],['Landshut','yes',2],['Nittenau','no',0,''],['Neutraubling','later',0]]}
+];
+const P=[
+ {id:'elfneu',img:{t:'pod',c:'#c2307f',c2:'#2a1630',slim:1,disp:1},cat:'Pod Systeme|Elfbar',n:'Elf Bar – neues Pod-Gerät',brand:'Elf Bar',kind:'Gerät',nr:'neu',isNew:1,stock:'nach Lieferung',sold:'neu',short:'Der Nachfolger vom Elfa: Pod rein, ziehen, fertig – für alle, die es einfach wollen.',who:'Umsteiger von der Zigarette, alle, die nicht nachfüllen wollen, und Elfa-Kunden, die ein neues Gerät suchen.',args:[['Kein Nachfüllen','Fertig-Pods einstecken, nichts einstellen.'],['Klein und leicht','Passt in jede Hosentasche.'],['Ziehen wie bei der Zigarette','Startet beim Ziehen, kein Knopf.'],['Pods immer da','Elfa-Pods gehören bei uns zu den Topsellern.']],obj:[['Ich hab doch schon ein Elfa.','Zeig, was neu ist (Unterschiede trägt das Büro aus der Herstellerinfo ein). Die Pods kauft er weiter bei uns.'],['Ist das nicht teuer auf Dauer?','Pods pro Woche gegen Zigaretten pro Woche vorrechnen. Wer sparen will: Gerät zum Selbstbefüllen.']],fits:[['Elfa Ersatzpods – Raspberry Peach',9],['Grabit Nex Elfa Pods – Passion Fruit Lychee',5]],a:['Pod-Gerät','Fertig-Pods','sehr einfach','€€ – Pods laufend','Pod-Sorten','Einsteiger'],when:'der Kunde es so einfach wie möglich will und nicht nachfüllen möchte.',src:'Automatisch erstellt am 12.12. aus dem neuen JTL-Artikel, vom Büro freigegeben'},
+ {id:'oxva',cat:'E-Zigaretten / Vapes|Startersets',n:'Oxva Xlim – neue Version',brand:'Oxva',kind:'Gerät',nr:'neu',isNew:1,draft:1,stock:'nach Lieferung',sold:'neu',short:'Die neue Version des Xlim: selbst befüllen, jede Sorte möglich.',who:'Kunden, die Geschmacksvielfalt wollen, und alle, die auf Dauer sparen möchten.',args:[['Selbst befüllbar','Laut Herstellerangabe in JTL.']],obj:[],fits:[['Oxva Xlim Pro Pods 0,8 Ohm',11]],a:['Pod-Gerät','selbst befüllen','einfach (1× zeigen)','€ – nur Liquid','jedes Liquid','Fortgeschrittene, Sparer'],when:'der Kunde viele Sorten probieren oder sparen will.',src:'Automatisch als Entwurf erstellt am 10.12. aus JTL'},
+ {id:'elfa',img:{t:'pod',c:'#2b3a8c',c2:'#151a33'},cat:'Pod Systeme|Elfbar',n:'Elf Bar Elfa – Pod-Gerät',brand:'Elf Bar',kind:'Gerät',nr:'–',stock:4,sold:'–',short:'Das unkomplizierte Einsteigergerät mit Fertig-Pods.',who:'Umsteiger von der Zigarette, Gelegenheitsdampfer, alle, die es simpel wollen.',args:[['Kein Nachfüllen','Pod rein, fertig.'],['Klein','Hosentaschenformat.'],['Große Pod-Auswahl','Original- und Grabit-Nex-Pods passen.'],['Immer Nachschub','Elfa-Pods sind Topseller bei uns.']],obj:[['Ich weiß nicht, ob mir das schmeckt.','2 Pod-Sorten mitgeben und sagen: Wir beraten dich gern neu.']],fits:[['Elfa Ersatzpods – Vanilla White Peach',6],['Elfa Ersatzpods – Cherry Candy',0]],a:['Pod-Gerät','Fertig-Pods','sehr einfach','€€ – Pods laufend','Pod-Sorten','Einsteiger'],when:'der Kunde einsteigt und es so einfach wie möglich will.',src:'Gepflegt vom Büro, zuletzt geändert 01.12.'},
+ {id:'xlim',img:{t:'pod',c:'#1f8a8a',c2:'#0f2f33',disp:1},cat:'E-Zigaretten / Vapes|Startersets',n:'Oxva Xlim Pro – Pod-Gerät zum Befüllen',brand:'Oxva',kind:'Gerät',nr:'–',stock:3,sold:'–',short:'Selbst befüllen, jede Sorte möglich – auf Dauer günstiger als Fertig-Pods.',who:'Kunden, die Geschmacksvielfalt wollen, und alle, die regelmäßig dampfen und sparen möchten.',args:[['Freie Sortenwahl','Jedes Nikotinsalz-Liquid passt.'],['Günstiger auf Dauer','Bezahlt wird vor allem das Liquid.'],['Mehr Geschmack','Der Pod ist auf Liquids abgestimmt.'],['Pods vorrätig','0,8 und 0,6 Ohm sind beide in den Top 25.']],obj:[['Nachfüllen ist mir zu kompliziert.','Direkt vormachen: Deckel auf, Liquid rein, kurz warten, fertig.'],['Welches Liquid soll ich nehmen?','Nach Vorlieben fragen und 2 Sorten zum Testen empfehlen.']],fits:[['Oxva Xlim Pro Pods 0,8 Ohm',11],['Nex Liq Nikotinsalz – Kiwi Passionfruit Lime',6]],a:['Pod-Gerät','selbst befüllen','einfach (1× zeigen)','€ – nur Liquid','jedes Liquid','Fortgeschrittene, Sparer'],when:'der Kunde viele Sorten probieren oder auf Dauer sparen will.',src:'Gepflegt vom Büro, zuletzt geändert 20.11.'},
+ {id:'shot',img:{t:'bottle',c:'#b8237f',c2:'#2a2a2a',l:'SHOT'},cat:'Mischen|Nikotin Shots',n:'dampftbeidir – Der Nikotinsalz Shot 20mg/ml',brand:'dampftbeidir',kind:'Liquid-Zutat',nr:'10176',stock:24,sold:62,short:'Unsere Nummer 1: Nikotin zum Selbstmischen.',who:'Alle, die ihr Liquid selbst mischen – zusammen mit Base und Aroma.',args:[['Meistverkauft bei uns','Platz 1 der letzten 30 Tage in Regensburg.'],['Eigene Marke','Immer vorrätig.'],['Stärke selbst bestimmen','Über die Menge Shot.']],obj:[['Wie viel muss ich reinmachen?','Mischtabelle aus dem Wissen zeigen.']],fits:[['dampftbeidir – 40ml Base 50/50',7],['dampftbeidir Overdosed Aroma – Pfirsich Maracuja',30]],a:['Zutat zum Mischen','–','Mischen 1× zeigen','€ – sehr günstig','mit jedem Aroma','Selbstmischer'],when:'der Kunde selbst mischt und Nikotinsalz möchte.',src:'Gepflegt vom Büro'},
+ {id:'base',img:{t:'bottle',c:'#ece6ee',c2:'#555',l:'BASE',big:1},cat:'Mischen|Base',n:'dampftbeidir – 40ml Base 50/50',brand:'dampftbeidir',kind:'Liquid-Zutat',nr:'23570',stock:7,sold:6,short:'Die Grundlage zum Selbstmischen – mit Shot und Aroma wird daraus das Liquid.',who:'Selbstmischer und alle, die auf Dauer sparen wollen.',args:[['Günstigste Art zu dampfen','Base, Shot und Aroma.'],['Passt zu unseren Shots','Shot Nr. 1 und 2 im Laden.']],obj:[['Mischen klingt aufwendig.','Einmal vormachen, Mischzettel mitgeben.']],fits:[['dampftbeidir – Der Nikotinsalz Shot 20mg/ml',24]],a:['Zutat zum Mischen','–','Mischen 1× zeigen','€ – sehr günstig','mit jedem Aroma','Selbstmischer'],when:'der Kunde selbst mischen will.',src:'Gepflegt vom Büro'},
+ {id:'pods',img:{t:'pods',c:'#e98aa0',c2:'#2b3a8c'},cat:'Zubehör|Ersatzpods',n:'Elf Bar Elfa Ersatzpods – Raspberry Peach',brand:'Elf Bar',kind:'Ersatzpod',nr:'30311',stock:9,sold:6,short:'Fertig befüllter Pod für das Elfa – einstecken und weiterdampfen.',who:'Alle mit einem Elfa-Gerät. Auch Grabit-Nex-Pods passen.',args:[['Passt sofort','Kein Befüllen, kein Einstellen.'],['Viele Sorten','Original- und Grabit-Nex-Pods für dasselbe Gerät.']],obj:[['Gibt es das auch günstiger?','Grabit-Nex-Pods für das Elfa zeigen.']],fits:[['Grabit Nex Elfa Pods – Passion Fruit Lychee',5]],a:['Ersatzpod','fertig befüllt','sehr einfach','€€ – laufend','Pod-Sorten','Elfa-Besitzer'],when:'der Kunde schon ein Elfa hat.',src:'Gepflegt vom Büro'},
+ {id:'oxpods',img:{t:'pods',c:'#1f8a8a',c2:'#0f2f33'},cat:'Zubehör|Ersatzpods',n:'Oxva Xlim Pro Pods 3ml 0,8 Ohm',brand:'Oxva',kind:'Ersatzpod',nr:'29876-002',stock:11,sold:6,short:'Leerer Pod zum Selbstbefüllen für das Xlim Pro.',who:'Alle mit Oxva Xlim. 0,8 Ohm ist der Standard, 0,6 Ohm gibt etwas mehr Dampf.',args:[['Mehrfach befüllbar','Ein Pod hält mehrere Füllungen.'],['Beide Stärken da','0,8 und 0,6 Ohm sind in den Top 25.']],obj:[['Welchen Ohm-Wert brauche ich?','Im Zweifel 0,8 Ohm – so wie beim Kauf im Gerät.']],fits:[['Nex Liq Nikotinsalz – Kiwi Passionfruit Lime',6]],a:['Ersatzpod','selbst befüllen','einfach (1× zeigen)','€ – günstig','jedes Liquid','Xlim-Besitzer'],when:'der Kunde ein Xlim hat und nachfüllt.',src:'Gepflegt vom Büro'},
+ {id:'ovd',img:{t:'bottle',c:'#f39a3d',c2:'#2a2a2a',l:'AROMA'},cat:'Mischen|Aromen',n:'dampftbeidir Overdosed Aroma – Pfirsich Maracuja',brand:'dampftbeidir',kind:'Aroma',nr:'28844',stock:30,sold:5,short:'Konzentrierter Geschmack zum Mischen mit Base und Shot.',who:'Selbstmischer, die fruchtige Sorten mögen.',args:[['Eigene Marke','Immer vorrätig.'],['Ergiebig','Aus einer Flasche wird viel Liquid.']],obj:[['Wie mische ich das?','Mischzettel mitgeben, einmal vormachen.']],fits:[['dampftbeidir – 40ml Base 50/50',7],['dampftbeidir – Der Nikotinsalz Shot 20mg/ml',24]],a:['Zutat zum Mischen','–','Mischen 1× zeigen','€ – sehr günstig','eine Sorte','Selbstmischer'],when:'der Kunde selbst mischt und fruchtig mag.',src:'Gepflegt vom Büro'},
+ {id:'nex',img:{t:'bottle',c:'#7dc36b',c2:'#2a2a2a',l:'NEX LIQ'},cat:'Liquids|Liquids mit Nikotinsalz',n:'Nex Liq Nikotinsalz – Kiwi Passionfruit Lime 20mg/ml',brand:'Nex Liq',kind:'Liquid',nr:'29012-003',stock:6,sold:11,short:'Fertiges Nikotinsalz-Liquid, fruchtig-frisch – einfach einfüllen.',who:'Besitzer von Pod-Geräten zum Befüllen, die fruchtige Sorten mögen.',args:[['Fertig gemischt','Kein Mischen nötig.'],['Beliebte Sorte','In den Top 5 bei uns.']],obj:[['Ist mir das zu süß?','Eine frischere Sorte daneben zeigen.']],fits:[['Oxva Xlim Pro Pods 0,8 Ohm',11]],a:['Fertig-Liquid','–','sehr einfach','€€','1 Sorte','Pod-Befüller'],when:'der Kunde fertiges Liquid für sein Pod-Gerät sucht.',src:'Gepflegt vom Büro'}
+];
+const CATS=[
+ ['E-Zigaretten / Vapes','https://www.dampftbeidir.de/ezigarette',['Startersets','Akkuträger','Einweg E-Zigaretten']],
+ ['Pod Systeme','https://www.dampftbeidir.de/Pod-Systeme',['187 Straßenbande','Al Fakher Crown Switch','Almassiva','Bar Juice','Blu','Charlie Lovers','Don Cristo','Elfbar','Elfbar Max','Exvape','Flavorist','Grabit Nex','IVG Podsystem','Kiara Baba 10K','Lost Mary','Nexione','Overdosed','OWLA by OWL','Revoltage','SKE Crystal Vape','Swipe UP','VEEV','VK Vape']],
+ ['Mischen','https://www.dampftbeidir.de/aromen-basen',['Aromen','Base','Nikotin Shots']],
+ ['Liquids','https://www.dampftbeidir.de/liquids-fuer-ezigaretten',['Liquids mit Nikotin','Liquids mit Nikotinsalz']],
+ ['Verdampfer','https://www.dampftbeidir.de/verdampfer-fuer-ezigaretten',['Fertigcoil-Verdampfer','Selbstwickelverdampfer']],
+ ['Zubehör','https://www.dampftbeidir.de/zubehoer-fuer-ezigaretten',['Verdampferköpfe','Akkus','Ersatzpods','Ladegeräte','Draht & Watte','Aufbewahrung','Drip Tips / Mundstücke','Selbstwickler Zubehör','Mischzubehör & Flaschen','Ersatzteile','Ersatzgläser','Merchandise','IQOS','Vaporizer']]
+];
+const LBL=['Art','Befüllung','Handhabung','Kosten auf Dauer','Geschmack','Für wen'];
+const GLOSS=[['Pod','Kleiner Tank, der ins Gerät gesteckt wird. Fertig-Pods sind schon befüllt, andere füllt man selbst.'],['Pod-System','Kleines Gerät, das mit Pods arbeitet. Meist startet es beim Ziehen.'],['Verdampferkopf (Coil)','Das Teil, das das Liquid erhitzt. In vielen Pods schon eingebaut.'],['Ohm','Widerstand des Verdampferkopfs. Kurz gesagt: andere Ohm-Zahl, anderes Dampfgefühl. Pods müssen zum Gerät passen.'],['Nikotinsalz','Nikotin in einer Form, die sich auch in höherer Stärke weicher im Hals anfühlt.'],['Nikotinshot','Kleine Flasche mit Nikotin, wird in Base gemischt. Unser „Der Nikotinshot“.'],['Base','Grundflüssigkeit ohne Aroma, z. B. 50/50 (Anteile PG und VG).'],['Aroma (Overdosed)','Konzentrierter Geschmack zum Mischen mit Base und Shot.'],['mg/ml','Nikotinstärke: Milligramm Nikotin pro Milliliter Liquid.'],['JTL / Wawi','Unser Warenwirtschaftssystem. Daher kommen Artikel, Preise und Bestände.'],['MDE','Handscanner im Lager.'],['Roko','Rollende Kommissionierung: mehrere Bestellungen auf einem Weg sammeln.'],['Reichweite','Wie viele Tage der Bestand noch reicht.'],['Erstbestand','Wie viele Stück eines neuen Artikels zuerst in den Laden kommen.'],['Umlagerung','Ware von einer Filiale in eine andere schicken.'],['Ladenhüter','Ware liegt da, verkauft sich aber nicht.'],['Pudo Bag','DPD-Tasche für Pakete, die im Laden abgegeben oder abgeholt werden.']];
+
+/* ---------- Rechnen ---------- */
+const fmt=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const reach=(s,v)=>v>0?s/(v/30):(s>0?Infinity:0);
+function amp(s,v){if(v===0&&s>0)return['Ladenhüter','var(--mu)'];const r=reach(s,v);if(r<15)return['knapp','var(--bd)'];if(r>90)return['Überbestand','var(--in)'];return['passt','var(--ok)']}
+function proposals(){const out=[];for(const a of ART){const st=a.d.map(([s,v],i)=>({i,s,v,r:reach(s,v)}));const give=st.filter(x=>x.r>90&&x.v>0).map(x=>({...x,sur:x.s-Math.ceil(x.v/30*45)}));for(const r of st.filter(x=>x.r<15&&x.v>0)){let need=Math.ceil(r.v/30*45)-r.s;const g=give.filter(x=>x.sur>=2).sort((a,b)=>b.sur-a.sur)[0];if(g){const q=Math.min(g.sur,need);g.sur-=q;out.push({a,from:g.i,to:r.i,q})}else out.push({a,to:r.i,q:need,order:1})}}return out}
+const erst=x=>{const d=x.sold/90,raw=d*S.days/(x.models+1);return{d,raw,st:Math.max(2,Math.round(raw))}};
+
+/* ---------- Aufgaben je Rolle ---------- */
+function tasks(){const r=S.role;
+ if(r==='mgr'){const pend=S.tips.filter(t=>!t.ok).length;return[
+  {h:'#filialen',t:'Umlagerungen prüfen',d:proposals().filter(p=>!p.order).length+' Vorschläge aus der Filial-Übersicht',open:1},
+  (()=>{const ids=Object.keys(S.edits).filter(k=>S.edits[k].st==='review');return{h:'#vorschlaege',t:'Änderungsvorschläge prüfen',d:ids.length?ids.length+' Karte(n) aus den Filialen warten auf Prüfung':'Nichts offen',open:ids.length>0}})(),
+  {h:'#vorschlaege',t:'Praxis-Tipps freigeben',d:pend?pend+' Tipp(s) warten':'Nichts offen',open:pend>0},
+  {h:'#anweisung',t:'Rückfragen beantworten',d:S.ack==='ask'&&!S.ackA?'Regensburg hat eine Rückfrage':'Keine offenen Rückfragen',open:S.ack==='ask'&&!S.ackA},
+  {h:'#neuheiten',t:'Neuheiten auswerten',d:'Entscheidungen aller Filialen und Bestellsumme',open:1},
+  (()=>{const n=S.vs.filter(v=>v.st==='neu').length;return{h:'#vorschlaege',t:'Vorschläge zum Intranet beantworten',d:n?n+' neu eingereicht':'Nichts offen',open:n>0}})()]}
+ const nDec=NEW.filter(x=>S.dec[x.id]||(x.id==='nm'&&S.pflicht.nm)).length,nRead=NEW.filter(x=>S.read[x.id]).length,pc=PRICES.filter((p,i)=>S.chk['p'+i]).length;
+ return[
+  {h:'#preise',t:'Preise neu auszeichnen – 7 Artikel',d:'Fällig heute, gilt ab morgen · '+pc+' von 7 erledigt',open:pc<7,auto:1},
+  {h:'#neuheiten',t:'Neue Artikel ansehen – 3 neu',d:r==='lead'?nDec+' von 3 entschieden':nRead+' von 3 gelesen',open:r==='lead'?nDec<3:nRead<3,auto:1},
+  ...(S.role!=='new'&&!S.rel.oxva&&!(S.edits.oxva&&S.edits.oxva.st==='review')?[{h:'#lexikon-oxva',t:'Lexikon-Karte schreiben: Oxva Xlim – neue Version',d:S.edits.oxva&&S.edits.oxva.st==='back'?'Zurück von Neutraubling – bitte überarbeiten':'Jede Filiale kann schreiben, Neutraubling prüft',open:1}]:[]),
+  {h:'#umlagerung',t:'Umlagerung: 9× Overdosed Pfirsich Maracuja nach Straubing',d:S.um.packed?'Gepackt – Abholung Dienstag':'Packen bis Dienstag',open:!S.um.packed,auto:1},
+  {h:'#anweisung',t:'Anweisung vom Büro: Winterpunsch an die Kasse',d:S.ack==='ok'?'Verstanden':S.ack==='ask'?(S.ackA?'Antwort vom Büro ist da':'Rückfrage gestellt – wartet auf Antwort'):'Bitte bestätigen',open:S.ack!=='ok'},
+  {t:'Kühlschrank Getränke auffüllen',d:'täglich, wiederkehrend',k:'c1',open:!S.chk.c1},
+  {t:'Schließen-Checkliste (Kasse, Tresor, Licht)',d:'täglich ab 19:30',k:'c2',open:!S.chk.c2}]}
+const openCount=()=>tasks().filter(t=>t.open).length;
+
+/* ---------- Ansichten ---------- */
+const V={};
+const AREAS=[
+ ['heute','Heute','Dein Start in die Schicht.',['Aufgaben des Tages sehen und abhaken','Pflicht-Hinweise und Neuheiten lesen','Sehen, was in deiner Filiale gerade läuft','„Kunde fragt nach …“ – sofort im Lexikon suchen'],'Jeden Morgen zum Schichtbeginn.'],
+ ['aufgaben','Aufgaben','Alles, was erledigt werden muss – vieles kommt automatisch aus JTL.',['Preisschilder tauschen – nur Artikel aus deiner Filiale','Neue Artikel ansehen und entscheiden (Filialleitung)','Umlagerungen packen oder Eingang bestätigen','Anweisungen vom Büro bestätigen oder nachfragen'],'Wenn eine Zahl am Menüpunkt steht.'],
+ ['lexikon','Produkt-Lexikon','Zu jedem Artikel ein Verkaufskonzept – sortiert wie im Shop.',['Für wen, warum genau dieser Artikel, Einwände mit Antwort','Was du gleich dazu anbieten kannst, mit Bestand','2 Artikel mit Bild nebeneinander vergleichen','Fachwörter erklärt; Karten selbst schreiben – Neutraubling prüft'],'Vor der Schicht und wenn du unsicher bist.'],
+ ['vorschlaege','Änderungsvorschläge','Alle Vorschläge und Tipps aus den Filialen an einem Ort.',['Sehen, was gerade geprüft wird','Zurückgegebene Karten überarbeiten','Als Büro: prüfen, veröffentlichen oder zurückgeben'],'Wenn du etwas eingereicht hast.'],
+ ['bestand','Bestand','Wie viel da ist und wie lange es reicht.',['Bestand eines Artikels in Sekunden finden','Ampel: knapp, passt, Überbestand, Ladenhüter','Rechner zeigt die Formeln mit echten Zahlen','„Kunde fragte nach … – nicht da“ ans Büro melden'],'Wenn ein Kunde nach etwas fragt.'],
+ ['filialen','Filial-Übersicht','Bestand aller Filialen im Blick – nur für das Büro.',['Reichweite jedes Artikels in jeder Filiale als Ampel','Umlagerungen per Klick als Aufgabe anlegen','Nachfrage-Meldungen und Tipps aus den Filialen'],'Täglich im Büro.'],
+ ['ablaeufe','Abläufe','Wie die Rollen zusammenarbeiten.',['Fünf Abläufe Schritt für Schritt','Mit „Ausprobieren“ direkt an die Stelle springen'],'Wenn du wissen willst, wer was macht.'],
+ ['einfuehrung','Einführung','In 3 Minuten startklar.',['Was dir das Intranet bringt – vorher und nachher','Intranet als App auf Handy oder PC','Deine ersten 3 Erfolge'],'Am ersten Tag – oder zum Auffrischen.'],
+ ['profil','Mein Profil','Deine Angaben und Einstellungen.',['Foto, Name, Stammfiliale, Handynummer','Welche Hinweise du bekommst – und wann','Design und Schriftgröße'],'Einmal einrichten, dann bei Bedarf.'],
+ ['ideen','Ideen für den Entwickler','Was noch kommen soll – mit Umsetzung.',['Alle Ideen mit Problem, Lösung und Aufwand','Vorschlag, wie das System aufgebaut wird'],'Für Büro und Entwickler.']];
+const FOCUS={mgr:['filialen','vorschlaege','aufgaben'],lead:['aufgaben','lexikon','bestand'],sell:['heute','lexikon','bestand'],new:['einfuehrung','lexikon','heute']};
+const guide=()=>{const r=S.role,op=S.gopen===undefined?r==='new':S.gopen,L=AREAS.filter(a=>a[0]!=='filialen'||r==='mgr').sort((a,b)=>(FOCUS[r].includes(b[0])?1:0)-(FOCUS[r].includes(a[0])?1:0));
+ return `<details class="card idea" data-guide ${op?'open':''}><summary><span class="row" style="gap:12px;flex:1 1 260px;flex-wrap:nowrap"><span class="av" style="width:40px;height:40px;background:color-mix(in srgb,var(--or) 18%,transparent);color:var(--or)">?</span><span><strong style="font-size:18px">Was kann welcher Bereich?</strong><br><span class="small">Kurz erklärt – das Wichtigste für dich als ${ROLES[r].n} steht vorne.</span></span></span><span class="arr"><span class="al">${op?'Zuklappen':'Anzeigen'}</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></span></summary>
+ <div class="grid" style="padding:16px 20px 20px;border-top:1px solid var(--ln);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">${L.map(([k,t,d,b,w])=>{const f=FOCUS[r].includes(k);return `<section class="card" style="gap:10px;${f?'border-color:color-mix(in srgb,var(--or) 60%,var(--ln))':''}">${f?'<span class="chip" style="--c:var(--or);align-self:flex-start">wichtig für dich</span>':''}<div class="row" style="gap:10px;flex-wrap:nowrap"><span class="mi" style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--br) 16%,transparent);color:var(--pk);flex:none">${svg(k)}</span><h3 style="flex:1;font-size:17px;overflow-wrap:anywhere">${t}</h3></div>
+ <p style="margin:0;color:var(--mu)">${d}</p><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px">${b.map(x=>`<li>${x}</li>`).join('')}</ul><span class="small"><strong>Wann?</strong> ${w}</span><a class="cta" href="#${k}" style="align-self:flex-start;margin-top:auto;padding:8px 14px">Öffnen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section>`}).join('')}</div></details>`};
+V.heute=()=>{const r=S.role,T=tasks();
+ const tl=T.map(t=>t.h?`<a class="li" href="${t.h}" style="color:inherit"><span class="box ${t.open?'':'d'}"></span><span style="flex:1"><span class="sr">${t.open?'offen: ':'erledigt: '}</span><strong style="font-weight:500">${t.t}</strong><br><span class="small">${t.auto?'Automatisch · ':''}${t.d}</span></span></a>`:`<button class="li" data-act="chk" data-arg="${t.k}" style="width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;color:inherit"><span class="box ${t.open?'':'d'}"></span><span style="flex:1">${t.t}<br><span class="small">${t.d}</span></span></button>`).join('');
+ if(r==='mgr'){const pr=proposals(),knapp=ART.reduce((n,a)=>n+a.d.filter(([s,v])=>amp(s,v)[0]==='knapp').length,0);
+  return `<div class="hero"><div><h1>Guten Tag, Büro</h1><p class="sub">Montag, 14. Dezember 2026 · Überblick über alle 6 Filialen</p></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">
+   ${[[knapp,'knappe Artikel in den Filialen','var(--bd)'],[pr.filter(p=>!p.order).length,'Umlagerungen vorgeschlagen','var(--in)'],[NEW.length,'Neuheiten in Entscheidung','var(--wa)'],[T.filter(t=>t.open).length,'offene Punkte für dich','var(--pk)']].map(([n,l,c])=>`<div class="card"><span class="big" style="color:${c}">${n}</span><span class="small">${l}</span></div>`).join('')}
+  </div>
+  <div class="grid"><section class="card"><h2>Für dich offen</h2><div>${tl}</div></section>
+  <section class="card"><h2>Gemeldet: Kunde fragte nach … – nicht da</h2>${S.asks.length?S.asks.map(a=>`<div class="li"><span style="flex:1">${esc(a.t)}</span><span class="small">${esc(a.f)} · ${esc(a.d)}</span></div>`).join(''):'<p class="small" style="margin:0">Noch keine Meldungen. Verkäufer melden das mit einem Tipp unter „Bestand“ – probier es in der Rolle Verkäufer aus.</p>'}</section></div>
+  ${guide()}`}
+ const onb=r==='new'?`<a class="card" href="#einfuehrung" style="color:inherit;border-color:var(--wa);flex-direction:row;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px"><strong>Deine Einführung</strong><br><span class="small">Schritt ${S.onb.step+1} von 5 – in 3 Minuten weißt du, was dir das Intranet bringt.</span></span><span class="btn p">Weitermachen</span></a>`:'';
+ const mx=TOP[0][1];
+ return `<div class="hero"><div><h1>Guten Tag${r==='lead'?', Rene':''}</h1><p class="sub">Montag, 14. Dezember 2026 · Filiale Regensburg · ${ROLES[r].n}</p></div>
+ <label class="f" style="flex:0 1 360px">Kunde fragt nach …<input class="in" type="search" id="qs" placeholder="z. B. Elfa, Oxva, Base" value="${esc(S.q)}"></label></div>
+ ${onb}
+ <div class="feat"><div style="flex:1 1 300px"><strong style="font-size:19px">Neu im Lexikon: Elf Bar – neues Pod-Gerät</strong><p>Für wen, warum genau dieses, Einwände und was du dazu anbietest – lies es, bevor der erste Kunde fragt.</p></div><a class="btn" href="#lexikon-elfneu">Verkaufskonzept lesen</a></div>
+ <div class="grid">
+  <section class="card"><div class="row"><h2>Heute zu erledigen</h2><span class="small" style="margin-left:auto">${T.filter(t=>!t.open).length} von ${T.length} erledigt</span></div><div>${tl}</div></section>
+  <section class="card"><h2>Wichtig für dich</h2>
+   <div class="note" style="--c:var(--bd)"><strong>Pflicht:</strong> Jugendschutz – bei Zweifel immer Ausweis. Kein Verkauf unter 18.</div>
+   <div class="note" style="--c:var(--wa)"><strong>Neu:</strong> Winter Liquid „Winterpunsch“ ist da – limitiert, gut sichtbar platzieren.</div>
+   <div class="note"><strong>Ablauf:</strong> DPD Pudo Bag – so nimmst du Pakete an. <a href="#begriffe">Was ist das?</a></div>
+  </section>
+  <section class="card"><h2>Läuft gerade in deiner Filiale</h2>
+   ${TOP.map(([n,v],i)=>`<div><div class="row" style="justify-content:space-between;font-size:14px"><span>${i+1}. ${n}</span><span class="small">${v} Stk.</span></div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(v/mx*100)}%;background:var(--br)"></i></div></div>`).join('')}
+   <p class="small" style="margin:0">Beispielwerte, nur Dampf-Artikel.</p>
+  </section>
+ </div>
+ ${guide()}
+ <p class="small">Prototyp · Aufgaben, Hinweise und Bestände sind Beispiele. Deine Klicks merkt sich nur dieser Browser.</p>`};
+
+V.aufgaben=()=>`<div><h1>Aufgaben</h1><p class="sub">${S.role==='mgr'?'Was im Büro auf dich wartet.':'Alles für Filiale Regensburg. Automatische Aufgaben kommen direkt aus JTL.'}</p></div>
+ <div class="tw">${tasks().map(t=>`<${t.h?`a href="${t.h}"`:`button data-act="chk" data-arg="${t.k}"`} class="li" style="padding:16px 18px;color:inherit;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer"><span class="box ${t.open?'':'d'}"></span><span style="flex:1"><strong style="font-weight:600">${t.t}</strong><br><span class="small">${t.d}</span></span>${t.open?'<span class="chip">offen</span>':'<span class="chip" style="--c:var(--ok)">erledigt</span>'}</${t.h?'a':'button'}>`).join('')}</div>`;
+
+V.preise=()=>{const n=PRICES.filter((p,i)=>S.chk['p'+i]).length,can=S.role!=='mgr';
+ return `<p class="small"><a href="#aufgaben">Aufgaben</a> › Preise neu auszeichnen</p>
+ <div class="hero"><div><h1>Preise neu auszeichnen – 7 Artikel</h1><p class="sub">Automatisch aus JTL am 14.12., 08:00 · <strong style="color:var(--ink)">fällig heute, gilt ab 15.12.</strong> · Filiale Regensburg</p></div><span class="chip" style="--c:var(--wa)">Priorität hoch</span></div>
+ <div class="grid"><div class="note"><strong>Warum genau diese Artikel?</strong> Du siehst nur, was es in deiner Filiale gibt: Bestand größer als 0 oder in den letzten 90 Tagen hier verkauft – dann hängt das Preisschild noch. 3 weitere Änderungen betreffen Artikel, die ihr nicht führt.</div>
+ <div class="note" style="--c:var(--wa)"><strong>Warum heute?</strong> Ab morgen rechnet die Kasse mit dem neuen Preis. Stimmt das Schild nicht, gibt es Ärger am Tresen. Offene Filialen sieht das Büro um 18 Uhr.</div></div>
+ <div class="row"><div style="flex:1 1 240px"><div class="small">${n} von 7 erledigt – sieht jeder in der Filiale, auch die nächste Schicht</div><div class="bar" style="margin-top:6px"><i style="width:${n/7*100}%"></i></div></div>
+ <button class="btn" data-act="ov" data-arg="etik">Etiketten drucken – so geht's</button>${can?'<button class="btn p" data-act="allp">Alle abhaken</button>':''}</div>
+ <div class="tw scroll"><table class="stack"><thead><tr><th>Erledigt</th><th>Artikel</th><th>Regalplatz</th><th class="num">Alt</th><th class="num">Neu</th></tr></thead><tbody>
+ ${PRICES.map((p,i)=>{const d=S.chk['p'+i];return `<tr style="background:${d?'color-mix(in srgb,var(--ok) 9%,transparent)':'transparent'}"><td><button class="tick" data-act="chk" data-arg="p${i}" aria-label="Schild getauscht: ${p[0]}" ${can?'':'disabled'}><span class="box ${d?'d':''}" style="width:24px;height:24px"></span></button></td><td>${p[0]}<br><span class="small">Art.-Nr. ${p[1]} · Bestand ${p[2]}</span></td><td>${p[3]}</td><td class="num small" style="text-decoration:line-through">${p[4]}</td><td class="num" style="font-weight:700;color:${p[6]?'var(--wa)':'var(--ok)'}">${p[5]} ${p[6]?'▲':'▼'}</td></tr>`}).join('')}
+ </tbody></table></div><p class="small">Preise, Bestand und Regalplätze sind Beispielwerte.</p>`};
+
+V.neuheiten=()=>{const r=S.role;
+ if(r==='mgr'){return `<p class="small"><a href="#aufgaben">Aufgaben</a> › Neuheiten auswerten</p><div><h1>Neuheiten: Entscheidungen der Filialen</h1><p class="sub">Ja-Stimmen ergeben die Bestellsumme. Ein Nein kommt mit Grund. Du kannst überstimmen – die Filiale sieht dann warum.</p></div>
+ ${NEW.map(x=>{const own=S.dec[x.id]||(x.id==='nm'&&S.pflicht.nm?'pf':null),vs=[['Regensburg',own==='yes'?'yes':own==='no'?'no':own==='later'?'later':'open',own==='yes'?erst(x).st:0,S.why[x.id]||''],...x.votes];const sum=vs.reduce((n,v)=>n+(v[1]==='yes'?v[2]:0),0),pf=!!S.pflicht[x.id];
+  return `<section class="card"><div class="row"><h2 style="flex:1">${x.n}</h2>${x.card&&!S.rel[x.card]?'<span class="chip" style="--c:var(--wa)">Karte noch nicht veröffentlicht</span>':''}<span class="chip" style="--c:var(--in)">Bestellvorschlag: ${pf?'Pflicht – mind. 2 je Filiale':sum+' Stück'}</span></div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Filiale</th><th>Entscheidung</th><th class="num">Stück</th><th>Grund</th></tr></thead><tbody>${vs.map(v=>`<tr><td>${v[0]}</td><td>${pf?'<span class="chip" style="--c:var(--in)">Pflichtartikel</span>':({yes:'<span class="chip" style="--c:var(--ok)">Ja</span>',no:'<span class="chip" style="--c:var(--bd)">Nein</span>',later:'<span class="chip" style="--c:var(--wa)">Später · Frist 28.12.</span>',open:'<span class="chip" style="--c:var(--mu)">offen</span>'}[v[1]])}</td><td class="num">${pf?2:(v[2]||'–')}</td><td class="small">${esc(v[3]||'')}</td></tr>`).join('')}</tbody></table></div>
+  <div class="row"><button class="btn ${pf?'on':''}" style="--c:var(--in)" data-act="pflicht" data-arg="${x.id}">${pf?'Pflichtartikel aufheben':'Als Pflichtartikel für alle festlegen'}</button><span class="small">Läuft eine Frist ab, entscheidest du.</span></div></section>`}).join('')}`}
+ const lead=r==='lead';
+ return `<p class="small"><a href="#aufgaben">Aufgaben</a> › Neue Artikel ansehen</p>
+ <div class="hero"><div><h1>Neue Artikel ansehen – 3 neu</h1><p class="sub">Automatisch aus JTL · Filiale Regensburg · Frist 28.12.</p></div>
+ <label class="f">Erstbestand soll reichen für<select class="in" data-in="days">${[14,30,60].map(d=>`<option value="${d}" ${S.days===d?'selected':''}>${d} Tage</option>`).join('')}</select></label></div>
+ <div class="note" style="--c:${ROLES[r].c}">${lead?'<strong>Du entscheidest für die Filiale.</strong> Deine Kollegen sehen das Ergebnis und haken nur „gelesen“ ab. Bei „Nein“ schreib kurz warum – das hilft dem Einkauf.':'<strong>Die Filialleitung entscheidet.</strong> Deine Aufgabe: Artikel und Verkaufskonzept einmal ansehen, damit du Bescheid weißt, wenn ein Kunde fragt.'}</div>
+ ${NEW.map(x=>{const e=erst(x),d=S.dec[x.id],lock=x.card&&!S.rel[x.card],pf=S.pflicht[x.id];
+  const act=pf?`<div class="note" style="--c:var(--in)"><strong>Vom Büro festgelegt: Pflichtartikel für alle Filialen.</strong> Grund: Hersteller-Aktion, wir testen die Marke überall mit 2 Stück.</div>`:lock?`<div class="note" style="--c:var(--wa)"><strong>Verkaufskonzept noch nicht veröffentlicht.</strong> Jede Filiale kann es schreiben, Neutraubling prüft und veröffentlicht – danach kannst du entscheiden. <a href="#lexikon-${x.card}">${S.edits[x.card]&&S.edits[x.card].st==='review'?'Eingereicht – ansehen':'Jetzt schreiben'}</a></div>`:lead?`<div class="row">${[['yes','Ja, '+e.st+' Stück','var(--ok)'],['no','Nein','var(--bd)'],['later','Später','var(--wa)']].map(([v,l,c])=>`<button class="btn ${d===v?'on':''}" style="--c:${c}" data-act="dec" data-arg="${x.id}:${v}">${l}</button>`).join('')}</div>
+   ${d==='no'?`<label class="f">Warum nicht? (geht an den Einkauf)<textarea class="in" rows="2" data-in="why:${x.id}" placeholder="z. B. Marke läuft bei uns kaum">${esc(S.why[x.id]||'')}</textarea></label>`:''}${d==='later'?'<p class="small" style="margin:0">Kommt am 28.12. wieder. Danach entscheidet das Büro.</p>':''}`:`<div class="row"><button class="btn ${S.read[x.id]?'on':''}" style="--c:var(--ok)" data-act="read" data-arg="${x.id}">${S.read[x.id]?'Gelesen':'Als gelesen markieren'}</button><span class="small">Entscheidung der Filiale: ${({yes:'Ja',no:'Nein',later:'später'}[d]||'noch offen')}</span></div>`;
+  return `<article class="card"><div class="row"><span class="chip" style="--c:var(--wa)">neu seit ${x.since}</span><span class="small">Gerät · ${x.brand}</span></div>
+  <div class="row" style="align-items:flex-start;gap:20px"><div style="flex:0 1 200px">${(()=>{const pc=P.find(p=>p.id===(x.card||x.id));return picHTML(pc?imgOf(pc):null,'',pc&&imgOf(pc)?'Artikelbild':'')})()}</div><div style="flex:1 1 280px"><h2>${x.n}</h2><p style="margin:6px 0 8px;color:var(--mu)">${x.info}</p>${x.card||x.id==='elfneu'?`<a href="#lexikon-${x.card||'elfneu'}">Verkaufskonzept im Lexikon lesen</a>`:''}</div>
+  <div style="flex:0 1 250px;background:var(--sf2);border-radius:12px;padding:14px"><span class="small">Marke ${x.brand} in deiner Filiale</span><div class="big" style="margin:4px 0">${x.sold} Geräte</div><span class="small">verkauft in 90 Tagen · ${x.models} Modelle im Laden</span></div></div>
+  <div class="small" style="background:var(--sf2);border-radius:10px;padding:10px 12px;line-height:1.7">${x.sold} ÷ 90 Tage = ${fmt(e.d)} pro Tag · × ${S.days} Tage ÷ ${x.models+1} Modelle = ${fmt(e.raw)} → <strong style="color:var(--pk)">Erstbestand ${e.st} Stück</strong> (mindestens 2)</div>${act}</article>`}).join('')}
+ <p class="small">Artikel und Verkaufszahlen sind Beispielwerte. Rechenregel mit dem Einkauf abstimmen.</p>`};
+
+V.umlagerung=()=>{const u=S.um,r=S.role,diff=u.recv!==null&&u.got<u.qty;
+ const st=[['mgr','Vorschlag','Overdosed Pfirsich Maracuja reicht in Regensburg 180 Tage, in Straubing nur 11. Vorschlag: 9 Stück.',1],['lead','Packen in Regensburg',u.packed?`Gepackt: ${u.qty} Stück${u.qty!==9?' (geändert: '+esc(u.why)+')':''}`:'Menge prüfen, packen, abhaken.',u.packed],[null,'Fahrt','Dienstag, Tour Regensburg → Straubing (Fahrer laut Plan).',u.packed],['sell','Eingang in Straubing',u.recv===null?'Straubing zählt nach und bestätigt.':`Angekommen: ${u.got} Stück${diff?' – Abweichung gemeldet':''}`,u.recv!==null],[null,'JTL gebucht','Bestände beider Filialen werden automatisch umgebucht.',u.recv!==null]];
+ return `<p class="small"><a href="#aufgaben">Aufgaben</a> › Umlagerung</p><div><h1>Umlagerung: 9× Overdosed Pfirsich Maracuja → Straubing</h1><p class="sub">Aus dem Vorschlag der Filial-Übersicht · erledigt, wenn Straubing den Eingang bestätigt</p></div>
+ <ol class="steps card" style="padding:20px">${st.map(([k,t,d,ok])=>`<li><span style="flex:1"><span class="row"><strong>${t}</strong>${k?chipR(k):'<span class="chip" style="--c:var(--mu)">System</span>'}${ok?'<span class="chip" style="--c:var(--ok)">erledigt</span>':''}</span><span class="small">${d}</span></span></li>`).join('')}</ol>
+ ${!u.packed&&r!=='mgr'?`<section class="card"><h2>Jetzt packen</h2><div class="row"><label class="f" style="flex:0 1 160px">Menge<input class="in" type="number" min="0" value="${u.qty}" data-in="umq"></label>${u.qty!==9?`<label class="f" style="flex:1 1 260px">Warum weniger/mehr? (geht ans Büro)<input class="in" value="${esc(u.why)}" data-in="umw" placeholder="z. B. gestern 5 verkauft"></label>`:''}</div><button class="btn p" data-act="pack" ${u.qty!==9&&!u.why?'disabled':''}>Gepackt – ${u.qty} Stück</button></section>`:''}
+ ${u.packed&&u.recv===null?`<section class="card"><h2>So sieht es in Straubing aus</h2><div class="row"><label class="f" style="flex:0 1 160px">Angekommen<input class="in" type="number" min="0" value="${u.got}" data-in="umg"></label><button class="btn p" data-act="recv">Eingang bestätigen</button></div><p class="small" style="margin:0">Weniger als ${u.qty}? Dann geht automatisch eine Meldung ans Büro.</p></section>`:''}
+ ${u.recv!==null?`<div class="note" style="--c:${diff?'var(--wa)':'var(--ok)'}">${diff?`Abweichung: ${u.qty-u.got} Stück fehlen. Das Büro klärt das mit beiden Filialen.`:'Alles angekommen. JTL hat die Bestände umgebucht.'} <button class="btn" data-act="umreset" style="margin-left:8px">Ablauf neu starten</button></div>`:''}`};
+
+V.anweisung=()=>{const r=S.role;
+ return `<p class="small"><a href="#aufgaben">Aufgaben</a> › Anweisung</p><div><h1>Winterpunsch an die Kasse stellen</h1><p class="sub">Vom Büro an alle Filialen · Frist 16.12.</p></div>
+ <section class="card"><div class="note"><strong>Warum?</strong> Das Winter Liquid ist limitiert und nur bis Januar da. An der Kasse sehen es alle Kunden – in Ingolstadt hat sich das schon bewährt.</div>
+ <p style="margin:0">Stell 6 Flaschen in den Aufsteller neben die Kasse. Das Plakat liegt der Lieferung bei.</p>
+ ${r==='mgr'?`<h2>Rückmeldungen</h2>${[['Regensburg',S.ack==='ok'?'Verstanden':S.ack==='ask'?'Rückfrage':'noch offen'],['Ingolstadt','Verstanden'],['Straubing','Verstanden'],['Landshut','noch offen'],['Nittenau','Verstanden'],['Neutraubling','Verstanden']].map(([f,s])=>`<div class="li"><span style="flex:1">${f}</span><span class="chip" style="--c:${s==='Verstanden'?'var(--ok)':s==='Rückfrage'?'var(--wa)':'var(--mu)'}">${s}</span></div>`).join('')}
+ ${S.ack==='ask'?`<div class="note" style="--c:var(--wa)"><strong>Rückfrage Regensburg:</strong> ${esc(S.ackQ)}</div><label class="f">Deine Antwort<textarea class="in" rows="2" data-in="ackA">${esc(S.ackA)}</textarea></label>`:''}`
+ :`<div class="row"><button class="btn ${S.ack==='ok'?'on':''}" style="--c:var(--ok)" data-act="ack" data-arg="ok">Verstanden</button><button class="btn ${S.ack==='ask'?'on':''}" style="--c:var(--wa)" data-act="ack" data-arg="ask">Rückfrage</button></div>
+ ${S.ack==='ask'?`<label class="f">Deine Rückfrage ans Büro<textarea class="in" rows="2" data-in="ackQ" placeholder="z. B. Wir haben keinen Aufsteller">${esc(S.ackQ)}</textarea></label>${S.ackA?`<div class="note" style="--c:var(--ok)"><strong>Antwort vom Büro:</strong> ${esc(S.ackA)}</div>`:'<p class="small" style="margin:0">Status: wartet auf Antwort. Nach 2 Tagen erinnert das System das Büro.</p>'}`:''}`}
+ ${r==='new'?'<p class="small" style="margin:0">Dein Pate sieht diese Anweisung auch und hilft dir.</p>':''}</section>`};
+
+const lines=a=>a.map(([x,y])=>y?x+' – '+y:x).join('\n');
+const parse=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.search(/\s[–-]\s/);return i>0?[l.slice(0,i).trim(),l.slice(i+3).trim()]:[l,'']});
+const HEALTH=/ges(u|ü)nd|harmlos|weniger schädlich|aufh(ö|oe)r|unschädlich|ungefährlich|entwöhn/i;
+const drawPic=g=>{const sh='<ellipse cx="100" cy="140" rx="46" ry="6" fill="rgba(0,0,0,.25)"/>';let b='';
+ if(g.t==='pod'){const w=g.slim?40:52,x=100-w/2;b=`<rect x="${x+8}" y="10" width="${w-16}" height="24" rx="8" fill="${g.c2}"/><rect x="${x}" y="28" width="${w}" height="108" rx="${g.slim?14:18}" fill="${g.c}"/><rect x="${x+8}" y="40" width="${w-16}" height="28" rx="6" fill="rgba(255,255,255,.35)"/>${g.disp?`<rect x="${x+10}" y="86" width="${w-20}" height="14" rx="3" fill="#0b0f17"/><rect x="${x+13}" y="90" width="${(w-26)*.6}" height="6" rx="2" fill="#7fd0f0"/>`:''}<circle cx="100" cy="122" r="4" fill="rgba(255,255,255,.55)"/>`}
+ else if(g.t==='bottle'){const w=g.big?70:56,x=100-w/2;b=`<rect x="88" y="10" width="24" height="18" rx="4" fill="${g.c2}"/><rect x="91" y="26" width="18" height="16" fill="${g.c2}"/><rect x="${x}" y="40" width="${w}" height="96" rx="12" fill="${g.c}"/><rect x="${x+6}" y="66" width="${w-12}" height="44" rx="6" fill="rgba(255,255,255,.88)"/><text x="100" y="93" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="11" fill="#222">${g.l||''}</text>`}
+ else {b=[70,112].map((x,i)=>`<rect x="${x-2}" y="${i?44:34}" width="22" height="16" rx="6" fill="${g.c2}"/><rect x="${x-10}" y="${i?58:48}" width="38" height="${i?78:84}" rx="10" fill="${g.c}"/><rect x="${x-4}" y="${i?66:56}" width="26" height="24" rx="5" fill="rgba(255,255,255,.35)"/>`).join('')}
+ return `<svg viewBox="0 0 200 150" role="img" aria-label="Produktbild">${sh}${b}</svg>`};
+const imgOf=p=>{const o=S.over[p.id]||{};return o.photo?{photo:o.photo}:p.img?{g:p.img}:null};
+const picHTML=(im,cls,cap)=>im?`<div class="pic ${cls||''}">${im.photo?`<img src="${im.photo}" alt="Produktfoto">`:drawPic(im.g)}${cap?`<span class="cap">${cap}</span>`:''}</div>`:`<div class="pic miss ${cls||''}"><span>${cls?'kein Bild':'<strong>Bild fehlt.</strong><br>Bei neuen Artikeln Pflicht – kommt normalerweise automatisch aus JTL. Fehlt es dort, lädt die Filiale beim Schreiben ein Foto hoch.'}</span></div>`;
+const cardHTML=(c,pre)=>`<p style="margin:0;font-size:18px;color:var(--pk)">„${esc(c.short)}“</p>
+ ${pre?'':`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px">${[['Bestand hier',c.stock],['Verkauft hier (30 T)',c.sold]].map(([l,v])=>`<div style="background:var(--sf2);border-radius:12px;padding:12px"><span class="small">${l}</span><div style="font-size:22px;font-weight:700">${v}</div></div>`).join('')}</div>`}
+ <div><h3>Für welchen Kunden?</h3><p style="margin:6px 0 0">${esc(c.who)}</p></div>
+ <div><h3>Warum genau dieser Artikel? So argumentierst du</h3>${c.args.map(([t,d])=>`<div class="li"><span class="ok" style="font-weight:700">✓</span><span><strong>${esc(t)}</strong>${d?` – <span style="color:var(--mu)">${esc(d)}</span>`:''}</span></div>`).join('')}</div>
+ <div><h3>Wenn der Kunde zögert</h3>${c.obj.map(([q,a])=>`<div class="note" style="--c:var(--wa);margin-top:8px"><span class="wa">„${esc(q)}“</span><br>${esc(a)}</div>`).join('')}</div>`;
+V.lexikon=(id)=>{if(id&&P.some(p=>p.id===id))S.sel=id;const q=S.q.trim().toLowerCase(),cs=S.cat||'',list=P.filter(p=>(!q||(p.n+' '+p.brand+' '+p.kind+' '+p.cat).toLowerCase().includes(q))&&(!cs||p.cat===cs||p.cat.startsWith(cs+'|')));
+ const base=P.find(p=>p.id===S.sel)||P[0],c={...base,...(S.over[base.id]||{})},ed=S.edits[c.id],draft=c.draft&&!S.rel[c.id],r=S.role,canW=r!=='new',inRev=ed&&ed.st==='review',editing=S.editing===c.id&&canW;
+ const tips=S.tips.filter(t=>t.p===c.id&&(t.ok||r==='mgr'));
+ const src=ed&&ed.st==='review'?'':(S.over[c.id]?S.over[c.id].src:c.src);
+ const status=inRev?['wartet auf Prüfung in Neutraubling','var(--wa)']:ed&&ed.st==='back'?['zurück an die Filiale','var(--bd)']:draft?['Entwurf – noch nicht veröffentlicht','var(--wa)']:['veröffentlicht','var(--ok)'];
+ const f=ed||c;
+ const editor=editing?`<section class="card" style="border-color:var(--pk)"><h2>${draft?'Karte schreiben':'Karte verbessern'}</h2>
+  <p class="small" style="margin:0">${r==='mgr'?'Als Büro veröffentlichst du direkt.':'Du schickst die Karte an Neutraubling. Dort wird sie geprüft und dann veröffentlicht. Bis dahin sehen alle die bisherige Version.'}</p>
+  <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mu)"><label for="e-img">Produktbild ${c.isNew?'<strong class="wa">– Pflicht bei neuen Artikeln</strong>':'(optional)'}</label><div class="row" style="align-items:flex-start"><div id="e-prev" style="width:160px">${picHTML(S.tmpImg?{photo:S.tmpImg}:(ed&&ed.photo?{photo:ed.photo}:imgOf(c)),'')}</div><input id="e-img" type="file" accept="image/*" class="in" style="flex:1 1 220px"></div><span class="small">Foto vom Artikel oder der Verpackung. Wird automatisch verkleinert.</span></div>
+  <label class="f">In einem Satz – so erklärst du es dem Kunden<input class="in" id="e-short" value="${esc(f.short)}"></label>
+  <label class="f">Für welchen Kunden?<textarea class="in" id="e-who" rows="2">${esc(f.who)}</textarea></label>
+  <label class="f">Argumente – eine pro Zeile, „Stichwort – Satz“<textarea class="in" id="e-args" rows="5">${esc(lines(f.args))}</textarea></label>
+  <label class="f">Einwände – eine pro Zeile, „Einwand – Antwort“<textarea class="in" id="e-obj" rows="4">${esc(lines(f.obj))}</textarea></label>
+  <div id="e-warn"></div>
+  <div class="row"><button class="btn p" data-act="esend" data-arg="${c.id}">${r==='mgr'?'Speichern und veröffentlichen':'Zur Prüfung nach Neutraubling senden'}</button><button class="btn" data-act="ecancel">Abbrechen</button></div></section>`:'';
+ const review=r==='mgr'&&inRev?`<section class="card" style="border-color:var(--wa)"><div class="row"><h2 style="flex:1">Prüfen: Vorschlag von ${esc(ed.by)}</h2><span class="small">eingereicht ${esc(ed.d)}</span></div>
+  <div class="note" style="--c:var(--wa)">Prüfe vor allem: stimmt alles fachlich, und keine Gesundheitsversprechen.${HEALTH.test(ed.short+ed.who+lines(ed.args)+lines(ed.obj))?' <strong class="bd">Achtung: verdächtiges Wort gefunden.</strong>':''}</div>
+  <div style="display:flex;flex-direction:column;gap:14px;padding:4px 0">${picHTML(ed.photo?{photo:ed.photo}:imgOf(c),'',ed.photo?'Neues Foto aus der Filiale':'')}${cardHTML(ed,1)}</div><div id="r-warn"></div>
+  <label class="f">Kommentar an die Filiale (nur bei „Zurück“ nötig)<textarea class="in" id="revnote" rows="2" placeholder="z. B. Bitte den Unterschied zum alten Modell ergänzen"></textarea></label>
+  <div class="row"><button class="btn p" data-act="eok" data-arg="${c.id}">Freigeben und veröffentlichen</button><button class="btn" data-act="eback" data-arg="${c.id}">Zurück an die Filiale</button></div></section>`:'';
+ return `<div><h1>Produkt-Lexikon</h1><p class="sub">Zu jedem Artikel ein Verkaufskonzept. Jede Filiale kann Karten schreiben und verbessern – Neutraubling prüft, bevor sie veröffentlicht werden. <a href="#vorschlaege">Alle Änderungsvorschläge</a></p></div>${seg('lexikon')}
+ <div class="row" style="align-items:flex-start;gap:20px"><div style="flex:1 1 250px;display:flex;flex-direction:column;gap:8px">
+ <input class="in" type="search" id="qs" placeholder="Suchen: Name, Marke, Art" value="${esc(S.q)}" aria-label="Lexikon durchsuchen">
+ ${catNav()}
+ ${list.map(p=>{const e=S.edits[p.id];return `<a href="#lexikon-${p.id}" class="card" style="padding:10px 12px;flex-direction:row;align-items:center;gap:12px;color:inherit;${p.id===c.id?'border-color:var(--pk);background:color-mix(in srgb,var(--br) 12%,var(--sf))':''}">${picHTML(imgOf(p),'th')}<span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:500;font-size:15px">${p.n}</span><span class="small">${p.brand} · ${p.kind}${p.isNew?' · <span class="wa">neu</span>':''}${e&&e.st==='review'?' · <span class="wa">in Prüfung</span>':p.draft&&!S.rel[p.id]?' · Entwurf':''}</span></span></a>`}).join('')||(cs?'<p class="small">Noch keine Karte in dieser Kategorie. Jede Filiale kann eine schreiben – Neutraubling prüft.</p>':'<p class="small">Nichts gefunden. Probier eine Marke, z. B. „Elf“.</p>')}</div>
+ <div style="flex:2 1 460px;display:flex;flex-direction:column;gap:16px">${review}${editor}
+ <article class="card" style="gap:16px">
+ <div class="row"><span class="chip" style="--c:${status[1]}">${status[0]}</span><span class="small">${c.kind} · Art.-Nr. ${c.nr}</span></div>
+ <nav class="small" aria-label="Kategorie">${(()=>{const[t,sb]=c.cat.split('|'),T=CATS.find(x=>x[0]===t);return `<a href="#lexikon" data-act="cat" data-arg="${esc(t)}">${esc(t)}</a> › <a href="#lexikon" data-act="cat" data-arg="${esc(c.cat)}">${esc(sb)}</a>${T?` · <a href="${T[1]}" target="_blank" rel="noopener">im Shop ansehen</a>`:''}`})()}</nav>
+ ${picHTML(imgOf(c),'big',imgOf(c)?(imgOf(c).photo?'Foto aus der Filiale':'Artikelbild aus JTL (Beispiel)'):'')}
+ ${inRev&&r!=='mgr'?`<div class="note" style="--c:var(--wa)">Eingereicht von ${esc(ed.by)} am ${esc(ed.d)}. Neutraubling prüft gerade. ${draft?'Bis dahin ist die Karte nicht veröffentlicht.':'Bis dahin siehst du die bisherige Version.'}</div>`:''}
+ ${ed&&ed.st==='back'?`<div class="note" style="--c:var(--bd)"><strong>Zurück von Neutraubling:</strong> ${esc(ed.note||'Bitte überarbeiten.')}</div>`:''}
+ <h2 id="card-title" tabindex="-1" style="font-size:24px">${c.n}</h2>
+ ${draft&&!S.over[c.id]?'<p class="small" style="margin:0">Entwurf aus den JTL-Daten. Argumente und Einwände fehlen noch – jede Filiale kann sie schreiben.</p>':''}
+ ${cardHTML(c)}
+ <div><h3>Passt dazu – gleich mit anbieten</h3>${c.fits.map(([n,s])=>`<div class="li"><span style="flex:1">${n}</span><span class="small ${s?'ok':'bd'}">${s?s+' da':'ausverkauft'}</span></div>`).join('')}</div>
+ <div><h3>Praxis-Tipps aus den Filialen</h3>${tips.length?tips.map(t=>`<div class="li"><span style="flex:1">„${esc(t.t)}“<br><span class="small">${esc(t.by)}${t.ok?'':' · wartet auf Freigabe'}</span></span>${!t.ok&&r==='mgr'?`<button class="btn" data-act="tipok" data-arg="${S.tips.indexOf(t)}">Freigeben</button>`:''}</div>`).join(''):'<p class="small" style="margin:4px 0 0">Noch keine Tipps zu diesem Artikel.</p>'}
+ ${r==='lead'||r==='sell'?`<div class="row" style="margin-top:10px"><input class="in" id="tip" placeholder="Dein Tipp aus der Praxis" style="flex:1 1 260px"><button class="btn" data-act="tip">Tipp einreichen</button></div>`:''}</div>
+ <p class="bd small" style="margin:0">Nie sagen: „gesund“, „harmlos“ oder „hilft beim Aufhören“ – keine Gesundheitsversprechen.</p>
+ <div class="row">${canW&&!inRev&&!editing?`<button class="btn ${draft?'p':''}" data-act="edit" data-arg="${c.id}">${draft?'Karte schreiben':r==='mgr'?'Karte bearbeiten':'Verbesserung vorschlagen'}</button>`:''}<a class="btn" href="#vergleich" data-act="cmp" data-arg="${c.id}">Mit anderem Artikel vergleichen</a><span class="small">${esc(src||'')}</span></div>
+ </article></div></div><p class="small">Bestand und Einschätzungen sind Beispielwerte; Verkaufszahlen ebenfalls Beispielwerte.</p>`};
+const catNav=()=>{const cs=S.cat||'',top=cs.split('|')[0],n=c=>P.filter(p=>p.cat===c||p.cat.startsWith(c+'|')).length;
+ return `<div style="display:flex;flex-direction:column;gap:8px"><span class="small">Kategorien wie im Shop</span><div class="row" style="gap:6px"><button class="btn ${!cs?'on':''}" data-act="cat" data-arg="" style="padding:6px 12px;min-height:44px;font-size:14px">Alle</button>${CATS.map(([t])=>`<button class="btn ${top===t?'on':''}" data-act="cat" data-arg="${esc(t)}" style="padding:6px 12px;min-height:44px;font-size:14px">${esc(t)} <span class="small">${n(t)}</span></button>`).join('')}</div>
+ ${top?`<div class="row" style="gap:6px;padding-left:10px;border-left:2px solid var(--ln)">${(()=>{const all=CATS.find(x=>x[0]===top)[2],few=all.length>8&&!S.allsub;return (few?all.filter(sb=>n(top+'|'+sb)||cs===top+'|'+sb):all).map(sb=>{const k=top+'|'+sb,m=n(k);return `<button class="btn ${cs===k?'on':''}" data-act="cat" data-arg="${esc(k)}" style="padding:4px 10px;min-height:44px;font-size:13px;${m?'':'opacity:.6'}">${esc(sb)}${m?` <span class="small">${m}</span>`:''}</button>`}).join('')+(all.length>8?`<button class="btn" data-act="allsub" style="padding:4px 10px;min-height:44px;font-size:13px">${few?'Alle '+all.length+' Unterkategorien zeigen':'Weniger zeigen'}</button>`:'')})()}</div>`:''}</div>`};
+const seg=a=>`<nav class="seg" aria-label="Lexikon">${[['lexikon','Nachschlagen'],['vergleich','2 Artikel vergleichen'],['begriffe','Begriffe erklärt']].map(([h,l])=>`<a href="#${h}" ${a===h?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+V.vergleich=()=>{const A=P.find(p=>p.id===S.ca)||P[2],B=P.find(p=>p.id===S.cb)||P[3],o=cur=>CATS.map(([t])=>{const L=P.filter(p=>p.cat.split('|')[0]===t);return L.length?`<optgroup label="${esc(t)}">${L.map(p=>`<option value="${p.id}" ${p.id===cur?'selected':''}>${p.n}</option>`).join('')}</optgroup>`:''}).join('');
+ const rows=LBL.map((l,i)=>[l,A.a[i],B.a[i],A.a[i]!==B.a[i]]).concat([['Bestand hier',A.stock,B.stock],['Verkauft hier (30 T)',A.sold,B.sold],['In einem Satz',A.short,B.short]]);
+ return `<div><h1>Produkt-Lexikon</h1><p class="sub">Zwei Artikel nebeneinander – farbig sind die Zeilen, in denen sie sich unterscheiden.</p></div>${seg('vergleich')}
+ <div class="grid"><label class="f">Artikel A<select class="in" data-in="ca">${o(A.id)}</select></label><label class="f">Artikel B<select class="in" data-in="cb">${o(B.id)}</select></label></div>
+ <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">${[A,B].map(x=>`<div style="display:flex;flex-direction:column;gap:6px">${picHTML(imgOf(x),'')}<strong style="font-size:15px">${x.n}</strong></div>`).join('')}</div>
+ <div class="tw scroll"><table class="stack"><thead><tr><th>Merkmal</th><th>${A.n}</th><th>${B.n}</th></tr></thead><tbody>${rows.map(r=>`<tr style="background:${r[3]?'color-mix(in srgb,var(--br) 10%,transparent)':'transparent'}"><td class="small" style="font-weight:600">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="grid"><div class="card"><span class="small">Empfiehl ${A.n}, wenn …</span><span>${A.when}</span></div><div class="card"><span class="small">Empfiehl ${B.n}, wenn …</span><span>${B.when}</span></div></div>
+ ${S.role==='new'?'<div class="note" style="--c:var(--wa)"><strong>Übung:</strong> Ein Kunde raucht seit Jahren und will „nichts Kompliziertes“. Welches der beiden empfiehlst du – und mit welchem Argument? Sprich es einmal laut aus, dann schau unter „Empfiehl … wenn“.</div>':''}`};
+V.begriffe=()=>{const q=S.gq.trim().toLowerCase();return `<div><h1>Produkt-Lexikon</h1><p class="sub">Fachwörter in einem Satz – für alle, die neu dabei sind.</p></div>${seg('begriffe')}
+ <input class="in" type="search" id="gq" placeholder="Begriff suchen" value="${esc(S.gq)}" aria-label="Begriff suchen" style="max-width:420px">
+ <div class="grid">${GLOSS.filter(g=>!q||(g[0]+g[1]).toLowerCase().includes(q)).map(([t,d])=>`<div class="card" style="gap:4px"><strong>${t}</strong><span style="color:var(--mu);font-size:15px">${d}</span></div>`).join('')}</div>`};
+
+V.vorschlaege=()=>{const r=S.role,E=Object.entries(S.edits),tp=S.tips.map((t,i)=>({...t,i}));const nm=id=>(P.find(p=>p.id===id)||{n:id}).n;
+ const st={review:['wartet auf Prüfung','var(--wa)'],back:['zurück an die Filiale','var(--bd)']};
+ const rel=P.filter(p=>S.over[p.id]);
+ return `<div><h1>Änderungsvorschläge</h1><p class="sub">Alles, was ihr besser machen wollt: das Intranet selbst, Abläufe, Wissensartikel, den Laden – und die Lexikon-Karten. Neutraubling antwortet auf jeden Vorschlag.</p></div>
+ <div class="note" style="--c:${ROLES[r].c}">${r==='mgr'?'<strong>Du prüfst und antwortest.</strong> Vorschläge zum Intranet und Betrieb: Status setzen und eine Antwort an alle schreiben – Ablehnen nur mit Grund. Lexikon-Karten: gegenlesen, veröffentlichen oder mit Kommentar zurückschicken.':r==='new'?'Hier siehst du, was die Kollegen verbessern wollen. Dir fällt als Neue oder Neuer oft am meisten auf – schreib es auf. Lexikon-Karten verbessern können Verkäufer und Filialleitung.':'<strong>So machst du einen Vorschlag:</strong> Unten auf jeder Seite „Vorschlag zu dieser Seite“ drücken oder hier das Formular nutzen. Für eine Lexikon-Karte direkt an der Karte „Verbesserung vorschlagen“ wählen.'}</div>
+ ${vsForm()}${vsList(r)}
+ <section class="card"><div class="row"><h2 style="flex:1">Lexikon-Karten</h2><a class="btn" href="#lexikon">Zum Lexikon</a></div>
+ ${E.length?`<div class="tw scroll"><table class="stack"><thead><tr><th>Karte</th><th>Von</th><th>Eingereicht</th><th>Status</th><th><span class="sr">Aktion</span></th></tr></thead><tbody>${E.map(([id,e])=>`<tr><td>${nm(id)}</td><td>${esc(e.by)}</td><td>${esc(e.d)}</td><td><span class="chip" style="--c:${st[e.st][1]}">${st[e.st][0]}</span>${e.st==='back'&&e.note?`<br><span class="small">${esc(e.note)}</span>`:''}</td><td><a class="btn" href="#lexikon-${id}">${r==='mgr'&&e.st==='review'?'Prüfen':e.st==='back'&&r!=='new'&&r!=='mgr'?'Überarbeiten':'Ansehen'}</a></td></tr>`).join('')}</tbody></table></div>`:'<p class="small" style="margin:0">Gerade liegt nichts zur Prüfung vor.</p>'}</section>
+ <section class="card"><h2>Praxis-Tipps</h2>${tp.length?tp.map(t=>`<div class="li"><span style="flex:1">„${esc(t.t)}“<br><span class="small">${esc(t.by)} · zu ${nm(t.p)}</span></span>${t.ok?'<span class="chip" style="--c:var(--ok)">veröffentlicht</span>':r==='mgr'?`<button class="btn" data-act="tipok" data-arg="${t.i}">Freigeben</button>`:'<span class="chip" style="--c:var(--wa)">wartet auf Prüfung</span>'}</div>`).join(''):'<p class="small" style="margin:0">Noch keine Tipps.</p>'}</section>
+ ${rel.length?`<section class="card"><h2>Zuletzt veröffentlicht</h2>${rel.map(p=>`<div class="li"><a href="#lexikon-${p.id}" style="flex:1">${p.n}</a><span class="small">${esc(S.over[p.id].src)}</span></div>`).join('')}</section>`:''}
+ <p class="small">Vorschläge, Karten und Tipps aus anderen Filialen sind Beispiele.</p>`};
+const VCAT={intranet:'Intranet',ablauf:'Ablauf im Betrieb',wissen:'Wissensartikel',laden:'Laden & Sortiment'};
+const VCATH={intranet:'Funktion fehlt, etwas ist umständlich, ein Text ist unklar oder etwas ist kaputt.',ablauf:'z. B. Umlagerung, Preise auszeichnen, Kasse, Schichtübergabe.',wissen:'Eine Anleitung fehlt, ist veraltet oder falsch.',laden:'Ausstattung, Regal, Sortiment.'};
+const VST={neu:['eingereicht','var(--wa)'],pruefung:['wird geprüft','var(--in)'],geplant:['geplant','var(--pk)'],umgesetzt:['umgesetzt','var(--ok)'],abgelehnt:['abgelehnt','var(--bd)']};
+const vsDone=v=>v.st==='umgesetzt'||v.st==='abgelehnt';
+const catFor=h=>/^(ablaeufe|umlagerung|preise|anweisung|neuheiten|aufgaben)/.test(h)?'ablauf':/^(lexikon|begriffe|vergleich)/.test(h)?'wissen':/^(bestand|filialen)/.test(h)?'laden':'intranet';
+function vsForm(){const D=S.vsDraft;
+ return `<section class="card" id="vs-form"><h2>Neuer Vorschlag</h2><p class="small" style="margin:0">Alle sehen deinen Vorschlag und können „Finde ich auch“ drücken. Das Büro in Neutraubling antwortet.</p>
+ ${D.page?`<div class="note"><strong>Bezieht sich auf:</strong> <a href="${esc(D.page)}">${esc(D.pt)}</a> <button class="btn" data-act="vsnopage" style="margin-left:8px">Bezug entfernen</button></div>`:''}
+ <div class="grid"><label class="f">Thema<select class="in" id="vs-c" data-in="vsc">${Object.entries(VCAT).map(([k,l])=>`<option value="${k}" ${D.cat===k?'selected':''}>${l}</option>`).join('')}</select><span class="small">${VCATH[D.cat]}</span></label>
+ <label class="f">Kurz: Worum geht es?<input class="in" id="vs-t" data-in="vst" value="${esc(D.t)}" maxlength="90" placeholder="z. B. Bestand anderer Filialen anzeigen"></label></div>
+ <label class="f">Was ist heute – und was wäre besser?<textarea class="in" id="vs-d" data-in="vsd" rows="3" placeholder="z. B. Ich muss jede Filiale anrufen. Besser: Bestand aller Filialen in der Suche.">${esc(D.d)}</textarea></label>
+ <div>${S.vsErr?`<div class="note" role="alert" style="--c:var(--bd)">${esc(S.vsErr)}</div>`:''}</div>
+ <div class="row"><button class="btn p" data-act="vssend">Vorschlag senden</button></div></section>`}
+function vsList(r){const f=S.vsf||'',L=S.vs.filter(v=>!f||v.cat===f).sort((a,b)=>vsDone(a)-vsDone(b)||(b.plus+!!b.plus1)-(a.plus+!!a.plus1));
+ return `<section class="card"><div class="row"><h2 style="flex:1 1 240px">Vorschläge zum Intranet und zum Betrieb</h2><span class="small">${S.vs.filter(v=>!vsDone(v)).length} offen · ${S.vs.length} insgesamt</span></div>
+ <div class="row" role="group" aria-label="Nach Thema filtern">${[['','Alle'],...Object.entries(VCAT)].map(([k,l])=>`<button class="btn ${f===k?'on':''}" data-act="vsf" data-arg="${k}">${l}</button>`).join('')}</div>
+ <div>${L.length?L.map(v=>vsItem(v,r)).join(''):'<p class="small" style="margin:0">Zu diesem Thema gibt es noch keine Vorschläge.</p>'}</div></section>`}
+function vsItem(v,r){const[sl,sc]=VST[v.st],n=v.plus+(v.plus1?1:0);
+ return `<article class="vs" data-key="vs-${v.id}"><div class="row"><h3 tabindex="-1" style="flex:1 1 240px">${esc(v.t)}</h3><span class="chip" style="--c:var(--mu)">${VCAT[v.cat]}</span><span class="chip" style="--c:${sc}">${sl}</span></div>
+ <p class="small" style="margin:0">${esc(v.by)} · ${esc(v.date)}${v.page?` · zu <a href="${esc(v.page)}">${esc(v.pt)}</a>`:''}</p>
+ ${v.d?`<p style="margin:0">${esc(v.d)}</p>`:''}
+ ${v.ans?`<div class="note" style="--c:${sc}"><strong>Antwort vom Büro:</strong> ${esc(v.ans)}</div>`:''}
+ <div class="row">${v.mine?'<span class="chip">Dein Vorschlag</span>':`<button class="btn ${v.plus1?'on':''}" data-act="vsplus" data-arg="${v.id}">Finde ich auch</button>`}<span class="small">${n===1?'1 Person findet':n+' Personen finden'} das auch</span>
+ <details class="vlog" style="margin-left:auto"><summary>Verlauf</summary><ul>${v.log.map(([d,t])=>`<li>${esc(d)}: ${esc(t)}</li>`).join('')}</ul></details></div>
+ ${r==='mgr'?`<div class="vsm"><label class="f">Antwort an alle<textarea class="in" rows="2" id="vsa-${v.id}" data-in="vsa:${v.id}" placeholder="z. B. Kommt mit der Schnellsuche im Frühjahr.">${esc(S.vsAns[v.id]??v.ans)}</textarea></label>
+ <div class="row">${[['pruefung','Wird geprüft'],['geplant','Geplant'],['umgesetzt','Umgesetzt'],['abgelehnt','Ablehnen']].map(([k,l])=>`<button class="btn ${v.st===k?'on':''}" style="--c:${VST[k][1]}" data-act="vsst" data-arg="${v.id}:${k}">${l}</button>`).join('')}</div>
+ ${S.vsErrId===v.id?'<div class="note" role="alert" style="--c:var(--bd)">Bitte kurz begründen, warum der Vorschlag abgelehnt wird – die Antwort sehen alle.</div>':''}</div>`:''}</article>`}
+V.bestand=()=>{const q=S.bq.trim().toLowerCase(),c=S.calc,daily=c.sold/c.days,dr=Math.round(daily*10)/10,rg=daily>0?c.stock/daily:Infinity,need=Math.max(0,Math.ceil(dr*c.target-c.stock));
+ let sent;if(daily===0&&c.stock>0)sent='Nichts verkauft, aber Ware da: Ladenhüter.';else if(daily===0)sent='Nichts da und nichts verkauft.';else if(rg<c.target/3)sent=`Reicht nur noch etwa ${Math.floor(rg)} Tage – bald melden, es fehlen ${need} Stück.`;else if(rg>c.target*2)sent=`Reicht etwa ${Math.floor(rg)} Tage – deutlich zu viel da.`;else if(need>0)sent=`Reicht etwa ${Math.floor(rg)} Tage. Bis zum Ziel fehlen ${need} Stück.`;else sent=`Reicht etwa ${Math.floor(rg)} Tage – passt.`;
+ const rows=ART.filter(a=>!q||a.n.toLowerCase().includes(q)||a.nr.includes(q));
+ return `<div><h1>Bestand</h1><p class="sub">Wie viel ist da, wie lange reicht es, was liegt nur herum? Filiale Regensburg.</p></div>
+ <div class="grid">${[['„Haben wir das noch?“','Namen eingeben – Bestand sofort.'],['„Was geht bald aus?“','Rote Zeilen dem Büro melden.'],['„Was verkauft sich nicht?“','Ladenhüter nach vorne legen.']].map(([t,d])=>`<div class="note"><strong>${t}</strong><br>${d}</div>`).join('')}</div>
+ <input class="in" type="search" id="bq" placeholder="Artikelname oder Nummer" value="${esc(S.bq)}" aria-label="Bestand durchsuchen" style="max-width:420px">
+ <div class="tw scroll"><table class="stack"><thead><tr><th>Artikel</th><th class="num">Im Laden</th><th class="num">Verkauft (30 T)</th><th class="num">Reicht noch</th><th>Was heißt das?</th></tr></thead><tbody>
+ ${rows.map(a=>{const[s,v]=a.d[0],[l,col]=amp(s,v),rr=reach(s,v);return `<tr><td>${a.n}<br><span class="small">Art.-Nr. ${a.nr}</span></td><td class="num">${s}</td><td class="num">${v}</td><td class="num">${isFinite(rr)?Math.floor(rr)+' Tage':'–'}</td><td><span class="chip" style="--c:${col}">${l}</span></td></tr>`}).join('')}
+ </tbody></table></div>
+ <section class="card"><h2>Kunde fragte nach … – nicht da</h2><p class="small" style="margin:0">Ein Tipp, und der Einkauf sieht, was gefragt wird, aber fehlt. Das sieht JTL sonst nie.</p>
+ <div class="row"><input class="in" id="ask" placeholder="z. B. Elfa Pods Cherry Candy" style="flex:1 1 260px"><button class="btn p" data-act="ask" ${S.role==='mgr'?'disabled':''}>Melden</button></div>
+ ${S.asks.map(a=>`<div class="li"><span style="flex:1">${esc(a.t)}</span><span class="small">${esc(a.d)}</span></div>`).join('')}</section>
+ <section class="card"><h2>So wird gerechnet – zum Ausprobieren</h2>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">${[['sold','Verkauft (Stück)'],['days','in wie vielen Tagen'],['stock','Im Laden (Stück)'],['target','Soll reichen für (Tage)']].map(([k,l])=>`<label class="f">${l}<input class="in" type="number" min="${k==='sold'||k==='stock'?0:1}" value="${c[k]}" data-in="calc:${k}"></label>`).join('')}</div>
+ <div class="grid">${[['1 · Wie viel geht pro Tag weg?',`${c.sold} ÷ ${c.days} Tage = ${fmt(daily)} pro Tag`,'Tagesabsatz'],['2 · Wie lange reicht der Bestand?',`${c.stock} ÷ ${fmt(daily)} = ${isFinite(rg)?'ca. '+Math.floor(rg)+' Tage':'unbegrenzt'}`,'Reichweite'],['3 · Wie viel fehlt bis zum Ziel?',`${fmt(dr)} × ${c.target} − ${c.stock} = ${need} Stück`,'Bestellbedarf, unter 0 zählt als 0']].map(([t,f,n])=>`<div style="display:flex;flex-direction:column;gap:6px"><strong>${t}</strong><div style="background:var(--sf2);border-radius:10px;padding:10px 12px;font-variant-numeric:tabular-nums">${f}</div><span class="small">${n}</span></div>`).join('')}
+ <div style="display:flex;flex-direction:column;gap:6px"><strong>Ergebnis in einem Satz</strong><div style="background:color-mix(in srgb,var(--br) 14%,transparent);border-radius:10px;padding:10px 12px">${sent}</div></div></div>
+ <p class="small" style="margin:0">Formeln = übliche Rechenweise; vor dem Livegang mit der Berechnung im Intranet abgleichen.</p></section>
+ <p class="small">Alle Zahlen sind Beispielwerte.</p>`};
+
+V.filialen=()=>{if(S.role!=='mgr')return `<h1>Filial-Übersicht</h1><div class="note">Diese Seite sieht nur das Büro. <button class="btn" data-act="role" data-arg="mgr">Als Manager ansehen</button></div>`;
+ const pr=proposals(),pend=S.tips.filter(t=>!t.ok);
+ return `<div><h1>Bestand in Balance halten</h1><p class="sub">Reichweite jedes Artikels in jeder Filiale. Rot = reicht unter 15 Tage, blau = über 90 Tage.</p></div>
+ <div class="tw scroll"><table style="min-width:760px"><thead><tr><th>Artikel</th>${FIL.map(f=>`<th class="num">${f}</th>`).join('')}</tr></thead><tbody>
+ ${ART.map(a=>`<tr><td style="min-width:200px">${a.n}</td>${a.d.map(([s,v])=>{const[l,c]=amp(s,v),r=reach(s,v);return `<td class="num"><span class="chip" style="--c:${c}" title="${l}">${isFinite(r)?Math.floor(r)+' T':'–'}</span><br><span class="small" style="white-space:nowrap">${s} da · ${v} verk.</span></td>`}).join('')}</tr>`).join('')}
+ </tbody></table></div>
+ <section class="card"><h2>Vorschläge</h2><p class="small" style="margin:0">Rechnung: Die gebende Filiale behält genug für 45 Tage, die empfangende bekommt, was ihr bis 45 Tage fehlt. Gibt keine Filiale genug ab, geht es an den Einkauf.</p>
+ ${pr.map(p=>`<div class="li" style="flex-wrap:wrap"><span style="flex:1 1 300px"><strong>${p.q}× ${p.a.n}</strong><br><span class="small">${p.order?`${FIL[p.to]} knapp – keine Filiale hat genug übrig`:`${FIL[p.from]} → ${FIL[p.to]}`}</span></span>${p.order?'<span class="chip" style="--c:var(--wa)">an Einkauf</span>':p.a.id==='ovd'&&p.from===0?'<a class="btn" href="#umlagerung">Läuft – ansehen</a>':`<button class="btn" data-act="mkum" data-arg="${p.a.id}-${p.from}-${p.to}">${S.extra.includes(p.a.id+'-'+p.from+'-'+p.to)?'Aufgabe angelegt':'Als Aufgabe anlegen'}</button>`}</div>`).join('')}</section>
+ <div class="grid"><section class="card"><h2>Kunde fragte nach … – nicht da</h2>${S.asks.length?S.asks.map(a=>`<div class="li"><span style="flex:1">${esc(a.t)}</span><span class="small">${esc(a.f)}</span></div>`).join(''):'<p class="small" style="margin:0">Noch keine Meldungen.</p>'}</section>
+ <section class="card"><h2>Praxis-Tipps zur Freigabe</h2>${pend.length?pend.map(t=>`<div class="li"><span style="flex:1">„${esc(t.t)}“<br><span class="small">${esc(t.by)}</span></span><button class="btn" data-act="tipok" data-arg="${S.tips.indexOf(t)}">Freigeben</button></div>`).join(''):'<p class="small" style="margin:0">Nichts offen. Reich als Verkäufer im Lexikon einen Tipp ein, dann landet er hier.</p>'}</section></div>
+ <p class="small">Alle Zahlen sind Beispielwerte.</p>`};
+
+V.ablaeufe=()=>{const F=[
+ ['Neuer Artikel kommt',[[null,'JTL legt den Artikel an. Daraus entsteht eine Lexikon-Karte als Entwurf.'],['lead','Jede Filiale kann die Karte schreiben oder verbessern und schickt sie zur Prüfung nach Neutraubling.','#lexikon-oxva'],['mgr','Neutraubling prüft fachlich und auf Gesundheitsversprechen, veröffentlicht oder schickt sie mit Kommentar zurück. Erst nach dem Veröffentlichen geht die Neuheiten-Aufgabe an alle Filialen.','#lexikon-oxva'],['lead','Filialleitung liest die Karte und entscheidet Ja, Nein mit Grund, oder Später (Frist 28.12.).','#neuheiten'],['sell','Verkäufer und Neue lesen Karte und Artikel und haken „gelesen“ ab.','#neuheiten'],['mgr','Büro sieht alle Entscheidungen, Bestellsumme, darf überstimmen (Pflichtartikel). Die Filiale sieht warum.','#neuheiten'],[null,'Ware kommt: Aufgabe „Neuheit ist da – ins Regal, Karte lesen“ für alle.']]],
+ ['Preisänderung',[[null,'Einkauf ändert den Preis in JTL. Jede Filiale bekommt nur ihre Artikel als Aufgabe, fällig am Tag vor „gilt ab“.'],['sell','Verkäufer tauschen Schilder und haken ab. Die nächste Schicht sieht den Stand.','#preise'],['new','Neue finden die Druck-Anleitung direkt in der Aufgabe.','#preise'],['mgr','Büro sieht um 18 Uhr, welche Filialen noch offen sind.']]],
+ ['Umlagerung',[['mgr','Filial-Übersicht schlägt vor, Büro legt die Aufgabe an.','#filialen'],['lead','Abgebende Filiale prüft die Menge, ändert sie nur mit Grund, packt.','#umlagerung'],[null,'Fahrt wird einer Tour zugeordnet.'],['sell','Empfangende Filiale zählt nach und bestätigt. Abweichung geht als Meldung ans Büro.','#umlagerung'],[null,'JTL bucht beide Bestände automatisch um.']]],
+ ['Wissen von unten nach oben',[['sell','Verkäufer schlägt eine Verbesserung an einer Lexikon-Karte vor, schreibt einen Praxis-Tipp oder meldet „Kunde fragte nach … – nicht da“.','#lexikon-elfa'],['mgr','Neutraubling prüft Vorschläge und Tipps (keine Gesundheitsversprechen) und veröffentlicht. Meldungen landen in der Filial-Übersicht.','#filialen'],['new','Neue lernen die Karte mitsamt Tipp.','#lexikon-elfa'],['sell','Jeder kann unten auf jeder Seite „Vorschlag zu dieser Seite“ drücken: zum Intranet, zu Abläufen, Wissensartikeln oder zum Laden. Alle sehen alle Vorschläge und können „Finde ich auch“ drücken.','#vorschlaege'],['mgr','Das Büro antwortet sichtbar für alle: wird geprüft, geplant, umgesetzt – oder abgelehnt mit Grund.','#vorschlaege']]],
+ ['Anweisung vom Büro',[['mgr','Büro schickt eine Anweisung mit Grund und Frist.','#anweisung'],['lead','Filiale bestätigt „Verstanden“ oder stellt eine Rückfrage. Ohne Antwort erinnert das System nach 2 Tagen.','#anweisung'],['new','Bei Neuen sieht der Pate die Anweisung mit.']]]];
+ return `<div><h1>Wie die Rollen zusammenarbeiten</h1><p class="sub">Fünf Abläufe, Schritt für Schritt. Mit „Ausprobieren“ springst du an die Stelle – oben die Rolle wechseln, um beide Seiten zu sehen.</p></div>
+ ${F.map(([t,st])=>`<section class="card"><h2>${t}</h2><div>${st.map(([k,d,h])=>`<div class="lane"><div>${k?chipR(k):'<span class="chip" style="--c:var(--mu)">System</span>'}</div><div class="row" style="justify-content:space-between"><span style="flex:1 1 300px">${d}</span>${h?`<a class="btn" href="${h}" data-act="${k?'role':''}" data-arg="${k||''}">Ausprobieren</a>`:''}</div></div>`).join('')}</div></section>`).join('')}
+ <section class="card"><h2>Was das System dafür braucht</h2>${[['Rollen und Rechte','Manager/Büro, Filialleitung, Verkäufer, Neu, Lager – jede Aufgabe sagt, wer entscheidet und wer nur liest.'],['Aufgaben pro Filiale und pro Person','Entscheidungen einmal pro Filiale, „gelesen“ pro Person.'],['Status statt nur offen/erledigt','wartet auf Freigabe, wartet auf Antwort, vom Büro festgelegt, abgelaufen.'],['Fristen mit Erinnerung','Nichts bleibt ewig offen.'],['Verlauf','Wer hat wann was entschieden – schützt auch die Filiale.']].map(([t,d])=>`<div class="li"><strong style="flex:0 0 220px">${t}</strong><span style="flex:1 1 260px;color:var(--mu)">${d}</span></div>`).join('')}</section>`};
+
+const DEV={ios:['iPhone / iPad',['Öffne dbd-intra.de in Safari.','Tippe unten auf das Teilen-Symbol (Quadrat mit Pfeil nach oben).','Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.'],'Geht auch in Chrome auf dem iPhone über dasselbe Teilen-Menü.'],android:['Android (Chrome)',['Öffne dbd-intra.de in Chrome.','Tippe oben rechts auf ⋮ (drei Punkte).','Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.'],'Im echten Intranet erscheint dafür direkt ein Button „Installieren“.'],samsung:['Samsung Internet',['Öffne dbd-intra.de im Samsung-Browser.','Tippe unten auf ≡ (drei Striche).','Wähle „Seite hinzufügen zu“ → „Startbildschirm“.'],'Oder in Chrome öffnen – siehe Android.'],win:['Windows-PC (Chrome oder Edge)',['Öffne dbd-intra.de in Chrome oder Edge.','Klicke rechts in der Adresszeile auf „App installieren“ (Bildschirm mit Pfeil).','Klicke auf „Installieren“ – das Intranet liegt jetzt in Startmenü und Taskleiste.'],'In Edge auch über … → Apps → „Diese Website als App installieren“.'],mac:['Mac',['Öffne dbd-intra.de in Safari.','Klicke im Menü oben auf „Ablage“.','Wähle „Zum Dock hinzufügen“.'],'In Chrome: „App installieren“ rechts in der Adresszeile.']};
+const ua=navigator.userAgent,detDev=/iPhone|iPad|iPod/.test(ua)?'ios':/SamsungBrowser/.test(ua)?'samsung':/Android/.test(ua)?'android':/Macintosh/.test(ua)?'mac':'win';
+if(!S.onb.dev)S.onb.dev=detDev;
+V.einfuehrung=()=>{const o=S.onb,s=o.step,dv=DEV[o.dev]||DEV.win;
+ const body=[
+ `<h1>Hi! In 3 Minuten weißt du, wie dir das Intranet die Arbeit leichter macht.</h1><p style="font-size:18px;color:var(--mu);margin:0;max-width:60ch">Kein Technik-Wissen nötig. Du lernst nur, was du im Laden wirklich brauchst – und am Ende hast du schon 3 Sachen selbst erledigt.</p><div class="card"><strong>In welcher Filiale arbeitest du?</strong><div class="row">${FIL.map(f=>`<button class="btn ${o.shop===f?'on':''}" data-act="shop" data-arg="${f}">${f}</button>`).join('')}</div><span class="small">Danach siehst du nur Zahlen, Aufgaben und Artikel aus deinem Laden.</span></div>`,
+ `<h1>Was es dir bringt</h1>${[['Schichtbeginn','Zettel, WhatsApp und Kollegen fragen, was heute anliegt.','Ein Blick auf „Heute“: Aufgaben, Neuheiten, Hinweise für deinen Laden.'],['Ein Kunde fragt nach einem Gerät','Aus dem Bauch beraten und hoffen, dass es passt.','Im Lexikon nachschlagen: Argumente, Einwände, was dazu passt – oder 2 Geräte vergleichen.'],['Ein Preis hat sich geändert','Lange Preisliste durchgehen und selbst suchen.','Aufgabe mit genau deinen Artikeln – Schild tauschen, abhaken.'],['Es gibt einen neuen Artikel','Der Kunde weiß es vor dir.','Du bekommst ihn als Aufgabe und liest das Verkaufskonzept.'],['„Habt ihr das noch?“','Ins Lager laufen oder an den Büro-PC.','Name ins Suchfeld – Bestand sofort, auch am Handy.']].map(([t,a,b])=>`<div class="card" style="flex-direction:row;flex-wrap:wrap;gap:16px"><strong style="flex:1 1 200px">${t}</strong><span style="flex:1 1 220px"><span class="small bd">Bisher</span><br><span style="color:var(--mu)">${a}</span></span><span style="flex:1 1 220px"><span class="small ok">Jetzt</span><br>${b}</span></div>`).join('')}`,
+ `<h1>Die Bereiche in 30 Sekunden</h1><div class="grid">${[['heute','Heute','Was zu tun ist, was neu ist, was läuft.','Jeden Morgen.'],['aufgaben','Aufgaben','Vieles kommt automatisch, z. B. Preisänderungen.','Wenn eine Zahl am Menü steht.'],['lexikon','Produkt-Lexikon','Verkaufskonzept zu jedem Artikel, Vergleich, Begriffe.','Vor der Schicht und wenn du unsicher bist.'],['bestand','Bestand','Wie viel da ist und wie lange es reicht.','Wenn ein Kunde fragt.']].map(([k,t,d,w])=>`<a class="card" href="#${k}" style="color:inherit"><span class="row" style="color:var(--pk)">${svg(k)}<strong style="color:var(--ink)">${t}</strong></span><span style="color:var(--mu)">${d}</span><span class="small">Wann? ${w}</span></a>`).join('')}</div>`,
+ `<h1>Hol dir das Intranet als App</h1><p style="margin:0;color:var(--mu)">Eigenes Symbol auf Handy oder PC – ein Tipp, und du bist drin. Kein App-Store nötig.</p><div class="small ok">Erkannt: ${DEV[detDev][0]} – stimmt nicht? Wähle dein Gerät:</div><div class="row">${Object.entries(DEV).map(([k,v])=>`<button class="btn ${o.dev===k?'on':''}" data-act="dev" data-arg="${k}">${v[0]}</button>`).join('')}</div><div class="card"><ol class="steps">${dv[1].map(t=>`<li><span style="padding-top:2px">${t}</span></li>`).join('')}</ol><span class="small">${dv[2]}</span></div>`,
+ `<h1>Deine ersten 3 Erfolge</h1><p style="margin:0;color:var(--mu)">Mach jede Sache einmal – zusammen keine 5 Minuten.</p>${[['Ein Verkaufskonzept lesen','Öffne das neue Elf-Bar-Gerät im Lexikon.','#lexikon-elfneu'],['Zwei Geräte vergleichen','Elfa gegen Oxva Xlim Pro – und mach die Übung.','#vergleich'],['Eine Neuheit als gelesen markieren','In „Neue Artikel ansehen“ – entscheiden tut die Filialleitung.','#neuheiten']].map(([t,d,h],i)=>`<div class="card" style="flex-direction:row;align-items:center;flex-wrap:wrap"><button class="tick" data-act="onbd" data-arg="${i}" aria-label="Erledigt: ${t}"><span class="box ${o.done[i]?'d':''}" style="width:28px;height:28px"></span></button><span style="flex:1 1 260px"><strong>${t}</strong><br><span class="small">${d}</span></span><a class="btn" href="${h}">Ausprobieren</a></div>`).join('')}${[0,1,2].every(i=>o.done[i])?'<div class="card" style="border-color:var(--ok);text-align:center;align-items:center"><strong style="font-size:22px">Stark – du bist startklar!</strong><span style="color:var(--mu)">Ab jetzt findest du alles Wichtige jeden Morgen auf „Heute“.</span><a class="btn p" href="#heute">Zur Startseite</a></div>':''}`][s];
+ return `<div class="row"><span class="small">Einführung · Schritt ${s+1} von 5</span><span style="display:flex;gap:6px;margin-left:auto">${[0,1,2,3,4].map(i=>`<i style="height:8px;width:${i===s?28:8}px;border-radius:99px;background:${i<=s?'var(--br)':'var(--ln)'}"></i>`).join('')}</span></div>${body}
+ <div class="row" style="border-top:1px solid var(--ln);padding-top:18px">${s>0?'<button class="btn" data-act="onb" data-arg="-1">Zurück</button>':''}${s<4?`<button class="btn p" data-act="onb" data-arg="1" style="margin-left:auto">${s===0?'Los geht’s':'Weiter'}</button>`:''}<a href="#heute" class="btn">Überspringen</a></div>`};
+
+const IDEAS=[
+// [titel, kategorie, phase, aufwand, rollen, problem, lösung, umsetzung, demo]
+['Rollen und Rechte','Fundament',1,'M','alle','Heute kann jeder alles oder nichts. Für Abläufe mit Entscheidung und Prüfung muss klar sein, wer entscheidet und wer nur liest.','Rollen: Büro/Manager, Filialleitung, Verkäufer, Neu in Einarbeitung, Lager. Jede Aktion prüft die Rolle.','Rollenbasiertes Rechtemodell (Benutzer ↔ Rolle ↔ Recht). Rechte als feste Liste im Code, z. B. neuheit.entscheiden, karte.veroeffentlichen, umlagerung.anlegen. Prüfung serverseitig, nicht nur im Menü ausblenden.','#ablaeufe'],
+['Status, Fristen und Erinnerungen','Fundament',1,'M','alle','Aufgaben sind nur offen oder erledigt. Dazwischen hängen Dinge unsichtbar fest: Rückfrage ohne Antwort, Entscheidung „später“ ohne Ende.','Status wie „wartet auf Prüfung“, „wartet auf Antwort“, „vom Büro festgelegt“, „abgelaufen“. Jede Aufgabe hat eine Frist, danach Erinnerung bzw. Übergabe an das Büro.','Aufgabe bekommt status, frist, eskalation_an. Ein zeitgesteuerter Job (z. B. stündlich) prüft Fristen, erinnert und setzt Status. Erinnerung per Hinweis im Intranet und Push (siehe App).','#anweisung'],
+['Verlauf (wer hat wann was gemacht)','Fundament',1,'S','alle','Später fragt jemand, warum ein Artikel nicht im Regal liegt oder wer den Preis nicht getauscht hat – und keiner weiß es.','Jede Entscheidung, Freigabe und Änderung wird mit Person und Zeit gespeichert und ist an der Aufgabe sichtbar.','Eine Tabelle Verlauf (objekt, aktion, benutzer, zeit, vorher/nachher als JSON). Schreibt automatisch bei jeder Änderung mit. Schützt auch die Filiale.','#ablaeufe'],
+['Startseite „Heute“ je Rolle','Alltag',1,'M','alle','Die Startseite zeigt nur „Meine Aufgaben (0)“. Wer die Schicht beginnt, erfährt nichts.','Ein Blick zum Schichtbeginn: Aufgaben der Filiale, Hinweise mit Pflicht-Kennzeichnung, Topseller, Suchfeld „Kunde fragt nach …“. Das Büro sieht stattdessen Kennzahlen aller Filialen.','Startseite liest aus Aufgaben, Hinweisen und Topseller-Abfrage (gibt es schon). Inhalt je Rolle über das Rechtemodell.','#heute'],
+['Preisänderung wird automatisch Aufgabe','Automatik aus JTL',1,'M','Filiale, Büro','Preisänderungen müssen heute selbst gesucht werden. Schilder bleiben falsch, die Kasse rechnet anders als das Regal.','Je Filiale eine Aufgabe nur mit den Artikeln, die dort geführt werden (Bestand > 0 oder Verkauf in 90 Tagen), fällig am Tag vor „gilt ab“, mit Etikettendruck. Das Büro sieht, wo noch offen ist.','Der JTL-Abgleich (läuft schon alle 2 Std.) speichert pro Artikel den letzten Verkaufspreis. Weicht er ab, entsteht ein Ereignis „Preis geändert“. Eine Regel bündelt alle Ereignisse eines Tages zu einer Aufgabe je Filiale. Offene Frage: liefert JTL ein „gilt ab“-Datum?','#preise'],
+['Neue Artikel werden Aufgabe – mit Erstbestand','Automatik aus JTL',2,'M','Filialleitung, Büro','Neuheiten kennt der Kunde oft vor dem Verkäufer. Ob ein Artikel in eine Filiale passt, entscheidet niemand bewusst.','Nach Veröffentlichung der Lexikon-Karte bekommt jede Filiale die Aufgabe. Die Filialleitung entscheidet Ja / Nein mit Grund / Später mit Frist. Vorschlag Erstbestand = Geräte der Marke pro Tag × Zieltage ÷ (Modelle der Marke + 1), mindestens 2.','Ereignis „neuer Artikel“ aus dem JTL-Abgleich. Entscheidung pro Filiale als eigener Datensatz, „gelesen“ pro Person. Markenverkäufe der letzten 90 Tage per Abfrage auf JTL-Aufträge je Lager. Ja-Stimmen ergeben den Bestellvorschlag an den Einkauf.','#neuheiten'],
+['Neuheiten-Auswertung und Pflichtartikel','Büro',2,'S','Büro','Das Büro sieht nicht, wie die Filialen entschieden haben, und kann nicht steuern.','Übersicht aller Filialen je Neuheit mit Ja/Nein/Später, Gründen und Bestellsumme. Das Büro kann einen Pflichtartikel für alle festlegen – die Filiale sieht den Grund.','Auswertung über die Entscheidungs-Datensätze. Pflichtartikel als Feld an der Neuheit, das die Filial-Entscheidung überstimmt und im Verlauf steht.','#neuheiten'],
+['Produkt-Lexikon mit Verkaufskonzepten','Wissen',2,'L','alle','Im Wissen gibt es fast nur Lager-Themen. Für Kundengespräche fehlt alles: für wen, warum, Einwände, was dazu passt.','Eine Karte pro Artikel: Satz zum Weitersagen, Zielkunde, Argumente, Einwände mit Antwort, passendes Zubehör mit Bestand, Pflichtzeile gegen Gesundheitsversprechen.','Tabelle Lexikonkarte (artikel_id aus JTL) mit Versionen. Passendes Zubehör aus den Cross-Selling-Artikeln in JTL, Bestand live aus dem Abgleich.','#lexikon'],
+['Filialen schreiben Karten – Neutraubling prüft','Wissen',2,'M','Filiale, Büro','Das Wissen steckt in den Filialen, nicht im Büro. Ungeprüfte Texte sind aber riskant (Gesundheitsversprechen, Fehler).','Jede Filiale kann Karten schreiben und Verbesserungen vorschlagen. Neutraubling prüft (Vier-Augen-Prinzip), veröffentlicht oder schickt mit Kommentar zurück. Bis zur Freigabe gilt die alte Version. Eigene Seite „Änderungsvorschläge“ für alle. Kategorien 1:1 wie im Onlineshop dampftbeidir.de (E-Zigaretten / Vapes, Pod Systeme, Mischen, Liquids, Verdampfer, Zubehör mit Unterkategorien), Zuordnung über die Warengruppe aus JTL.','Kartenversion mit Status entwurf → in_pruefung → veroeffentlicht oder zurueck, plus Kommentar. Nur Rolle Büro darf veröffentlichen. Wortfilter (gesund, harmlos, aufhören …) warnt schon beim Einreichen.','#vorschlaege'],
+['Zwei Artikel vergleichen','Wissen',2,'S','alle','„Was ist der Unterschied?“ ist die häufigste Kundenfrage – die Antwort steht nirgends nebeneinander.','Zwei Artikel wählen, Tabelle mit festen Merkmalen (Art, Befüllung, Handhabung, Kosten auf Dauer, Geschmack, für wen), Unterschiede farbig, darunter „Empfiehl A, wenn …“.','Feste Merkmalsfelder an der Lexikonkarte (keine freien Texte), damit der Vergleich immer funktioniert.','#vergleich'],
+['Begriffe-Lexikon','Wissen',2,'S','Neue','Pod, Ohm, Shot, Base, Roko, MDE, Reichweite – für Neue ist das Fachchinesisch.','Jedes Fachwort in einem Satz. Überall im Intranet sind diese Wörter unterstrichen, antippen zeigt die Erklärung.','Tabelle Begriff. Beim Anzeigen von Texten werden bekannte Begriffe automatisch markiert.','#begriffe'],
+['Praxis-Tipps an jeder Karte','Wissen',2,'S','Verkäufer, Büro','Langjährige Verkäufer wissen viel, das nirgends steht – und fühlen sich nicht gehört.','Tipp an eine Karte schreiben, mit Name der Filiale. Neutraubling gibt frei. Kollegen können „hilfreich“ markieren.','Tabelle Tipp (karte_id, text, filiale, status). Läuft über dieselbe Prüfung wie Kartenvorschläge.','#lexikon-elfa'],
+['Vorschläge zum Intranet und zum Betrieb','Zusammenarbeit',2,'S','alle','Verbesserungsideen landen heute in WhatsApp oder gehen verloren. Niemand sieht, ob schon jemand dasselbe vorgeschlagen hat oder was daraus wurde.','Unten auf jeder Seite „Vorschlag zu dieser Seite“ (die Seite wird mitgeschickt). Themen: Intranet, Ablauf im Betrieb, Wissensartikel, Laden & Sortiment. Alle sehen alle Vorschläge und können „Finde ich auch“ drücken. Das Büro antwortet sichtbar: wird geprüft, geplant, umgesetzt oder abgelehnt mit Grund.','Tabelle Vorschlag (thema, titel, text, seite, filiale_id, benutzer_id, status, antwort) und Zustimmung (vorschlag_id, benutzer_id; angezeigt wird nur die Anzahl, keine Namen). Status ändern darf nur die Rolle Büro, Ablehnen nur mit Antwort. Jeder Wechsel landet im Verlauf. Neue Vorschläge zählen als offene Aufgabe beim Büro.','#vorschlaege'],
+['Hilfe und Formeln an jeder Funktion','Wissen',1,'S','alle','Bestellbedarf, Reichweite, Zielreichweite – ohne Erklärung nutzt das niemand.','Je Seite ein Kasten „Wofür brauche ich das?“, Rechenweg mit Beispiel zum Ausprobieren, Ampel statt nackter Zahlen.','Texte als Inhalt pflegbar. Formeln exakt aus dem Code übernehmen, damit Text und Rechnung übereinstimmen.','#bestand'],
+['Filial-Übersicht als Ampel','Bestand',3,'M','Büro','Niemand sieht, wo zu viel und wo zu wenig liegt.','Artikel × Filiale, jede Zelle die Reichweite in Farbe: rot unter 15 Tage, blau über 90 Tage.','Reichweite = Bestand ÷ (Verkauf 30 Tage ÷ 30) je Lager. Grenzwerte als Einstellung, nicht fest im Code.','#filialen'],
+['Umlagerungs-Vorschläge','Bestand',3,'M','Büro','Umlagerungen passieren nach Gefühl und Zuruf.','Hat eine Filiale Überbestand und eine andere ist knapp, schlägt das System eine Menge vor: Die gebende behält genug für 45 Tage, die empfangende bekommt, was ihr fehlt. Hat keine genug, geht es an den Einkauf.','Täglicher Job rechnet Vorschläge. Das Büro legt sie per Klick als Umlagerung an.','#filialen'],
+['Ladenhüter wandern lassen','Bestand',3,'S','Büro','Was in Filiale A liegt, verkauft sich in B vielleicht gut.','Liegt ein Artikel 60 Tage ohne Verkauf, aber woanders läuft er: automatischer Umlagerungs-Vorschlag.','Zusatzregel im Vorschlags-Job.','#filialen'],
+['Mindestbestand je Filiale','Bestand',3,'S','Büro','Topseller sind leer, Geräte haben kein Vorführstück.','Regeln wie „Topseller nie unter X“ und „von jedem Gerät 1 zum Zeigen“. Unterschritten → Aufgabe.','Mindestbestand als Feld je Artikel und Filiale, Prüfung im Abgleich.','#filialen'],
+['Anweisungen mit Grund und Rückfrage','Zusammenarbeit',2,'S','Büro, Filiale','Anweisungen kommen per WhatsApp, ohne Begründung, ohne Rückmeldung.','Anweisung mit Grund und Frist. Die Filiale drückt „Verstanden“ oder stellt eine Rückfrage. Ohne Antwort erinnert das System nach 2 Tagen. Bei Neuen sieht der Pate mit.','Anweisung + Rückmeldung je Filiale. Nutzt Status und Fristen aus dem Fundament.','#anweisung'],
+['Aufgaben bündeln','Zusammenarbeit',2,'S','Filiale','Mit Preisen, Neuheiten, Umlagerungen und Checklisten droht eine Aufgabenflut.','Ein Tagesblock statt Einzelmeldungen, nach Dringlichkeit sortiert. Infos klar getrennt von Pflicht.','Gleichartige Aufgaben eines Tages zusammenfassen (wie bei den Preisen). Sortierung nach Frist und Priorität.','#aufgaben'],
+['Schnellmeldungen','Alltag',2,'S','Filiale','Kleinigkeiten gehen im Alltag verloren.','Ein Tipp: „Artikel defekt“, „Lieferung unvollständig“, „Automat leer“. Wird zur Aufgabe beim Zuständigen.','Meldungstypen mit festem Empfänger (Lager, Büro, Automaten-Betreuung).','#bestand'],
+['Einführung beim ersten Login','Einführung',2,'S','Neu','Quereinsteiger wissen nicht, was ihnen das Intranet bringt, und nutzen es nicht.','5 Schritte: Filiale wählen, Vorher/Nachher, Bereiche, App installieren, 3 erste Erfolge. Später über „Einführung“ wieder aufrufbar.','Fortschritt pro Person speichern. Startet automatisch beim ersten Login.','#einfuehrung'],
+['Als App installieren (PWA)','Einführung',2,'S','alle','Browser öffnen und Adresse tippen ist zu umständlich am Tresen.','Eigenes Symbol auf Handy und PC, ohne App-Store. Hinweis passend zum Gerät.','Web-App-Manifest und Service Worker. Chrome/Edge/Android: eigener „Installieren“-Button. iPhone/Mac: Anleitung. Nach „Später“ 7 Tage Ruhe, nicht in der installierten App zeigen. Danach auch Push-Benachrichtigungen möglich.','#einfuehrung'],
+['Lernpfad mit Übungen','Einführung',3,'M','Neu, Filialleitung','Neue lernen nebenbei und lückenhaft.','Woche 1: täglich 2–3 Lexikon-Karten mit kurzer Übung. Fortschritt sichtbar („12 von 40 Artikeln“). Die Filialleitung sieht, wann jemand sicher ist.','Lernfortschritt je Person und Karte. Übung als Frage mit Musterantwort an der Karte.','#vergleich'],
+['Was tun, wenn …?','Wissen',3,'S','alle','Bei Ausnahmen ist man allein im Laden unsicher.','Notfallkarten: Kunde ohne Ausweis, Kassendifferenz, ausgelaufenes Liquid, defekter Akku, Testkauf durch die Behörde.','Eigene Kategorie im Wissen, auf „Heute“ als schneller Zugang.','#begriffe'],
+['Jugendschutz sichtbar halten','Wissen',1,'S','alle','Der wichtigste Pflichtpunkt darf nie untergehen.','Fester Pflicht-Hinweis auf „Heute“, Notfallkarte „Kunde ohne Ausweis“.','Pflicht-Hinweise lassen sich nicht wegklicken.','#heute'],
+['Wissensartikel einheitlich','Wissen',2,'S','Büro','Die heutigen Artikel sind uneinheitlich, teils nur ein Bild.','Feste Vorlage: Ziel, Schritte, Bilder mit Text, Ansprechpartner.','Vorlage im Editor, Pflichtfelder.','#begriffe'],
+['Reklamation am Tresen','Alltag',4,'M','Filiale, Lager','Der Rekla-Zettel ist ein PDF zum Ausdrucken.','Formular im Intranet, landet als Aufgabe im Lager.','Formular → Aufgabe an Rolle Lager.','#aufgaben'],
+['Automaten als Standorte','Bestand',4,'M','Büro','Automaten tauchen in keiner Übersicht auf.','Automaten als eigene Standorte mit Füllstand, Störung melden, Nachfüll-Aufgabe.','Standort-Typ Automat, Füllstand aus JTL-Lager oder manuell.','#filialen'],
+['Neuheiten und Aktionen mit Lesebestätigung','Zusammenarbeit',2,'S','alle','Hinweise gehen in Chats unter.','Kurzer Feed mit „gilt bis“ und „gelesen“.','Hinweis mit Ablaufdatum und Lesebestätigung je Person.','#heute'],
+['Wer ist zuständig?','Zusammenarbeit',2,'S','alle','Im Problemfall weiß man nicht, wen man anruft.','Kontaktliste nach Thema: Kasse, Lieferung, Automat, Personal.','Einfache Tabelle, vom Büro gepflegt.','#heute'],
+['Topseller besser nutzbar','Alltag',1,'S','alle','Die Liste mischt Getränke, Papers und Tabak mit Dampf-Artikeln.','Filter „nur Dampf-Artikel“, Vergleich zum Vormonat, Bestand gleich daneben.','Warengruppen aus JTL als Filter.','#heute'],
+['Keine Rangliste einzelner Verkäufer','Fundament',1,'–','alle','Personenvergleiche zerstören schnell die Lust, das System zu nutzen.','Filialzahlen ja, Vergleiche einzelner Personen nur, wenn offen abgesprochen.','Verkaufszahlen nur je Filiale auswerten. Mit Datenschutz bzw. Betriebsrat klären.','#ablaeufe']
+];
+const PH=['','Phase 1 · Fundament','Phase 2 · Wissen und Automatik','Phase 3 · Bestand in Balance','Phase 4 · Später'];
+const PDEF={mgr:{name:'Büro Neutraubling',fil:'Neutraubling'},lead:{name:'Rene B.',fil:'Regensburg'},sell:{name:'Verkauf Regensburg',fil:'Regensburg'},new:{name:'Neu im Team',fil:'Regensburg'}};
+const NOTI=[['task','Neue Aufgaben für meine Filiale'],['price','Preisänderungen'],['new','Neue Artikel und Verkaufskonzepte'],['instr','Anweisungen vom Büro'],['answer','Antworten auf meine Vorschläge und Tipps'],['due','Erinnerung, wenn eine Frist abläuft']];
+function me(){S.profs=S.profs||{};const d=PDEF[S.role],base={name:d.name,fil:d.fil,also:[],tel:'',telShow:false,email:'',prefer:'intranet',days:['Mo','Di','Mi','Do','Fr'],skills:[],langs:'Deutsch',about:'',bday:'',bdayShow:false,emName:'',emTel:'',photo:'',noti:{task:1,price:1,new:1,instr:1,answer:1,due:1},push:true,mail:false,quiet:true,size:'normal'};S.profs[S.role]={...base,...(S.profs[S.role]||{})};return S.profs[S.role]}
+const SKILLS=['Pod-Systeme','Selbstmischen','Akkuträger & Selbstwickeln','Einweg','Liquids & Geschmack','Kasse & Abschluss','Reklamationen','Automaten','Social Media'];
+const DAYS=['Mo','Di','Mi','Do','Fr','Sa'];
+const av=(p,sz)=>`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.38)}px" aria-hidden="true">${p.photo?`<img src="${p.photo}" alt="">`:esc((p.name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span>`;
+const sw=(on,act,arg,label)=>`<button class="sw" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-act="${act}" data-arg="${arg}"></button>`;
+V.profil=()=>{const p=me(),r=S.role;
+ return `<div class="hero"><div class="row" style="gap:18px;flex-wrap:nowrap">${av(p,72)}<div><h1>Mein Profil</h1><p class="sub">${esc(p.name)} · ${ROLES[r].n} · Filiale ${esc(p.fil)}</p></div></div></div>
+ <div class="grid">
+ <section class="card"><h2>Foto und Name</h2>
+  <div class="row" style="gap:16px">${av(p,64)}<div style="display:flex;flex-direction:column;gap:8px;flex:1 1 200px"><label class="btn" for="p-photo" style="align-self:flex-start;cursor:pointer">Foto wählen</label><input id="p-photo" type="file" accept="image/*" class="sr">${p.photo?'<button class="btn" data-act="pnophoto" style="align-self:flex-start">Foto entfernen</button>':''}</div></div>
+  <label class="f">Name, wie Kollegen ihn sehen<input class="in" data-pin="name" value="${esc(p.name)}" autocomplete="name"></label>
+ </section>
+ <section class="card"><h2>Wo ich arbeite</h2>
+  <label class="f">Meine Stammfiliale<select class="in" data-pin="fil">${FIL.map(f=>`<option ${p.fil===f?'selected':''}>${f}</option>`).join('')}</select></label>
+  <span class="small">Danach richten sich Aufgaben, Bestand und Topseller auf „Heute“.</span>
+  <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px"><legend class="small" style="margin-bottom:6px">Ich springe auch ein in</legend><div class="row">${FIL.filter(f=>f!==p.fil).map(f=>`<button class="btn ${p.also.includes(f)?'on':''}" aria-pressed="${p.also.includes(f)}" data-act="palso" data-arg="${f}" style="min-height:44px">${f}</button>`).join('')}</div></fieldset>
+  <div class="prow"><span style="flex:1">Rolle<br><span class="small">Vergibt das Büro in Neutraubling</span></span>${chipR(r)}</div>
+ </section>
+ <section class="card"><h2>Kontakt</h2>
+  <label class="f">Handynummer<input class="in" type="tel" data-pin="tel" value="${esc(p.tel)}" placeholder="z. B. 0151 1234567" autocomplete="tel" inputmode="tel"></label>
+  <div class="prow"><span style="flex:1">Für Kollegen sichtbar<br><span class="small">Unter „Wer ist zuständig?“ und im Team. Aus: Nur das Büro sieht sie.</span></span>${sw(p.telShow,'ptog','telShow','Nummer für Kollegen sichtbar')}</div>
+  <label class="f">Dienstliche E-Mail<input class="in" type="email" data-pin="email" value="${esc(p.email)}" placeholder="vorname@dampftbeidir.de" autocomplete="email"></label>
+  <label class="f">So erreicht man mich am besten<select class="in" data-pin="prefer">${[['intranet','Nachricht im Intranet'],['call','Anruf'],['whatsapp','WhatsApp'],['mail','E-Mail']].map(([v,l])=>`<option value="${v}" ${p.prefer===v?'selected':''}>${l}</option>`).join('')}</select></label>
+ </section>
+ <section class="card"><h2>Über mich</h2>
+  <label class="f">Ein, zwei Sätze für Kollegen (freiwillig)<textarea class="in" rows="2" data-pin="about" placeholder="z. B. Seit 2021 dabei, kenne mich mit Selbstmischen aus.">${esc(p.about)}</textarea></label>
+  <fieldset style="border:0;padding:0;margin:0"><legend class="small" style="margin-bottom:8px">Da kenne ich mich gut aus – Kollegen fragen dich dann gezielt</legend><div class="row">${SKILLS.map(k=>`<button class="btn ${p.skills.includes(k)?'on':''}" aria-pressed="${p.skills.includes(k)}" data-act="pskill" data-arg="${esc(k)}">${esc(k)}</button>`).join('')}</div></fieldset>
+  <label class="f">Sprachen<input class="in" data-pin="langs" value="${esc(p.langs)}" placeholder="z. B. Deutsch, Englisch, Türkisch"></label>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:end"><label class="f">Geburtstag (Tag und Monat, freiwillig)<input class="in" data-pin="bday" value="${esc(p.bday)}" placeholder="TT.MM." inputmode="numeric" maxlength="6"></label><div class="prow" style="border:0;padding:0"><span style="flex:1">Team darf gratulieren</span>${sw(p.bdayShow,'ptog','bdayShow','Geburtstag fürs Team sichtbar')}</div></div>
+ </section>
+ <section class="card"><h2>Arbeitszeit</h2>
+  <fieldset style="border:0;padding:0;margin:0"><legend class="small" style="margin-bottom:8px">An diesen Tagen arbeite ich meistens</legend><div class="row" style="gap:6px">${DAYS.map(d=>`<button class="btn ${p.days.includes(d)?'on':''}" aria-pressed="${p.days.includes(d)}" data-act="pday" data-arg="${d}" style="min-width:52px">${d}</button>`).join('')}</div></fieldset>
+  <span class="small">Hilft der Filialleitung bei Aufgaben und dem Büro bei Fristen. Verbindlich bleibt der Dienstplan.</span>
+ </section>
+ <section class="card"><h2>Notfallkontakt</h2>
+  <p class="small" style="margin:0">Nur für Notfälle während der Arbeit. Sieht ausschließlich das Büro, nie Kollegen.</p>
+  <label class="f">Name und Beziehung<input class="in" data-pin="emName" value="${esc(p.emName)}" placeholder="z. B. Partnerin, Mutter"></label>
+  <label class="f">Telefonnummer<input class="in" type="tel" data-pin="emTel" value="${esc(p.emTel)}" inputmode="tel"></label>
+ </section>
+ <section class="card"><h2>Benachrichtigungen</h2>
+  ${NOTI.map(([k,l])=>`<div class="prow"><span style="flex:1">${l}</span>${sw(p.noti[k],'pnoti',k,l)}</div>`).join('')}
+  <div class="prow"><span style="flex:1">Aufs Handy (Push)<br><span class="small">Klappt, wenn das Intranet als App installiert ist.</span></span>${sw(p.push,'ptog','push','Push aufs Handy')}</div>
+  <div class="prow"><span style="flex:1">Tägliche Zusammenfassung per E-Mail</span>${sw(p.mail,'ptog','mail','E-Mail-Zusammenfassung')}</div>
+  <div class="prow"><span style="flex:1">Ruhe außerhalb meiner Schicht<br><span class="small">Hinweise kommen gesammelt zum Schichtbeginn.</span></span>${sw(p.quiet,'ptog','quiet','Ruhe außerhalb der Schicht')}</div>
+ </section>
+ <section class="card"><h2>Darstellung</h2>
+  <div class="prow"><span style="flex:1">Design</span><span class="row" style="gap:6px">${[['','Automatisch'],['light','Hell'],['dark','Dunkel']].map(([v,l])=>`<button class="btn ${(S.theme||'')===v?'on':''}" aria-pressed="${(S.theme||'')===v}" data-act="ptheme" data-arg="${v}">${l}</button>`).join('')}</span></div>
+  <div class="prow"><span style="flex:1">Schriftgröße</span><span class="row" style="gap:6px">${[['normal','Normal'],['big','Groß']].map(([v,l])=>`<button class="btn ${p.size===v?'on':''}" aria-pressed="${p.size===v}" data-act="psize" data-arg="${v}">${l}</button>`).join('')}</span></div>
+ </section>
+ <section class="card"><h2>Sicherheit</h2>
+  <div class="prow"><span style="flex:1">Passwort ändern</span><button class="btn" data-act="ov" data-arg="pw">Ändern</button></div>
+  <div class="prow"><span style="flex:1">Zwei-Faktor-Anmeldung<br><span class="small">Zusätzlicher Code beim Anmelden – empfohlen.</span></span><button class="btn" data-act="ov" data-arg="tfa">Einrichten</button></div>
+  <div class="prow"><span style="flex:1">Auf allen anderen Geräten abmelden</span><button class="btn" data-act="ov" data-arg="logout">Abmelden</button></div>
+ </section>
+ </div>
+ <section class="card"><h2>So sehen dich Kollegen</h2><div class="row" style="gap:14px">${av(p,48)}<span><strong>${esc(p.name)}</strong><br><span class="small">${ROLES[r].n} · Filiale ${esc(p.fil)}${p.also.length?' · springt ein in '+p.also.map(esc).join(', '):''}</span>${p.about?`<br><span>${esc(p.about)}</span>`:''}${p.skills.length?`<br><span class="small">Kennt sich aus mit: ${p.skills.map(esc).join(', ')}</span>`:''}<br><span class="small">${p.telShow&&p.tel?'Handy: '+esc(p.tel)+' · ':''}${p.email?esc(p.email)+' · ':''}am besten per ${({intranet:'Nachricht im Intranet',call:'Anruf',whatsapp:'WhatsApp',mail:'E-Mail'})[p.prefer]} · meist ${p.days.join(', ')||'–'}${p.bdayShow&&p.bday?' · Geburtstag '+esc(p.bday):''}</span></span></div><p class="small" style="margin:0">Nicht sichtbar für Kollegen: Notfallkontakt${p.telShow?'':', Handynummer'}${p.bdayShow?'':', Geburtstag'}.</p></section>
+ <p class="small">Prototyp · Änderungen werden sofort gespeichert, aber nur in diesem Browser. Zahlen und Aufgaben im Prototyp bleiben Beispiele aus Regensburg.</p>`};
+V.ideen=()=>{const q=(S.iq||'').trim().toLowerCase(),f=S.ip||0,L=IDEAS.filter(i=>(!f||i[2]===f)&&(!q||i.join(' ').toLowerCase().includes(q)));
+ return `<div><h1>Ideenliste für den Entwickler</h1><p class="sub">Alle ${IDEAS.length} Ideen aus Sicht von Verkäufern, Filialleitung, Büro und Neuen – mit Problem, Lösung, Umsetzung und Aufwand. Darunter ein Vorschlag, wie man das System aufbaut.</p></div>
+ <section class="card"><h2>So könnte das System aufgebaut sein</h2>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px">${[['JTL-Wawi','Artikel, Preise, Bestände, Aufträge, Lager','var(--mu)'],['Abgleich (alle 2 Std., gibt es schon)','liest aus JTL und merkt sich den letzten Stand','var(--in)'],['Ereignisse','Preis geändert, neuer Artikel, Reichweite knapp, Frist abgelaufen','var(--wa)'],['Regeln','machen aus Ereignissen Aufgaben für die richtige Filiale und Rolle','var(--pk)'],['Intranet','Aufgaben, Lexikon, Bestand, Prüfung, Verlauf – je Rolle','var(--ok)']].map(([t,d,c],i)=>`<div style="background:var(--sf2);border-radius:12px;padding:14px;border-top:3px solid ${c}"><strong>${t}</strong><br><span class="small">${d}</span></div>`).join('')}</div>
+ <div class="grid"><div><h3>Grundprinzip</h3><p style="margin:6px 0 0;color:var(--mu)">JTL bleibt die eine Quelle für Artikel, Preise und Bestände. Das Intranet schreibt dort nur gezielt zurück (z. B. Umlagerung). Alles andere – Aufgaben, Entscheidungen, Lexikon, Verlauf – liegt in der Intranet-Datenbank.</p></div>
+ <div><h3>Bausteine in der Datenbank</h3><p style="margin:6px 0 0;color:var(--mu)">Filiale, Benutzer, Rolle · Aufgabe (Typ, Filiale, Status, Frist) · Entscheidung · Lexikonkarte mit Versionen und Prüfstatus · Tipp · Nachfrage · Umlagerung · Anweisung mit Rückmeldung · Verlauf.</p></div>
+ <div><h3>Was technisch wichtig ist</h3><p style="margin:6px 0 0;color:var(--mu)">Rechte immer auf dem Server prüfen. Ein Zeit-Job für Fristen und Vorschläge. Grenzwerte (15/90/45 Tage) als Einstellungen. Schnittstelle zu JTL prüfen: offizielle API eurer Version oder lesend auf die Datenbank.</p></div></div>
+ <div><h3>Reihenfolge</h3>${[1,2,3,4].map(p=>`<div class="li" style="flex-wrap:wrap;align-items:flex-start"><span class="chip" style="--c:${['','var(--bd)','var(--wa)','var(--in)','var(--mu)'][p]}">${PH[p]}</span><span style="flex:1 1 220px;color:var(--mu)">${IDEAS.filter(i=>i[2]===p).map(i=>i[0]).join(' · ')}</span></div>`).join('')}</div>
+ </section>
+ <div class="row"><input class="in" type="search" id="iq" placeholder="Ideen durchsuchen" value="${esc(S.iq||'')}" style="flex:1 1 240px;max-width:380px" aria-label="Ideen durchsuchen">${[0,1,2,3,4].map(p=>`<button class="btn ${f===p?'on':''}" data-act="iph" data-arg="${p}">${p?'Phase '+p:'Alle'}</button>`).join('')}</div>
+ <p class="small" style="margin:0">${L.length} Ideen · Aufwand: S = Tage, M = wenige Wochen, L = mehrere Wochen (grobe Schätzung, vom Entwickler zu prüfen)</p>
+ <p class="small" style="margin:0;color:var(--or)">Tipp: Auf eine Idee oder den orangen Pfeil tippen, um Problem, Lösung und Umsetzung zu sehen.</p>
+ ${L.map(i=>{const id=IDEAS.indexOf(i);return `<details class="card idea" data-idea="${id}" ${S.iopen&&S.iopen[id]?'open':''}><summary><strong style="flex:1 1 240px;font-size:17px">${i[0]}</strong><span class="chip" style="--c:var(--mu)">${i[1]}</span><span class="chip" style="--c:${['','var(--bd)','var(--wa)','var(--in)','var(--mu)'][i[2]]}">Phase ${i[2]}</span><span class="chip" style="--c:var(--pk)">Aufwand ${i[3]}</span><span class="arr"><span class="al">${S.iopen&&S.iopen[id]?'Zuklappen':'Details'}</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></span></summary>
+ <div class="bd2">${[['Problem heute',i[5]],['Lösung',i[6]],['So wird es gebaut',i[7]],['Für wen',i[4]]].map(([l,t])=>`<div><span class="small">${l}</span><p style="margin:2px 0 0">${t}</p></div>`).join('')}<div style="grid-column:1/-1"><a class="cta" href="${i[8]}">Im Prototyp ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></details>`}).join('')}
+ `};
+/* ---------- Gerüst ---------- */
+const NAV=()=>[['heute','Heute'],['aufgaben','Aufgaben',openCount()],['lexikon','Produkt-Lexikon'],['vorschlaege','Änderungs&shy;vorschläge',Object.values(S.edits).filter(e=>e.st==='review').length+S.tips.filter(t=>!t.ok).length+S.vs.filter(v=>v.st==='neu').length],['bestand','Bestand'],...(S.role==='mgr'?[['filialen','Filial-Übersicht']]:[]),['ablaeufe','Abläufe'],['einfuehrung','Einführung'],['ideen','Ideen für den Entwickler'],['profil','Mein Profil']];
+const PARENT={preise:'aufgaben',neuheiten:'aufgaben',umlagerung:'aufgaben',anweisung:'aufgaben',vergleich:'lexikon',begriffe:'lexikon'};
+function view(){const h=(location.hash||'#heute').slice(1);if(h.startsWith('lexikon-'))return['lexikon',h.slice(8)];return[V[h]?h:'heute']}
+
+/* ---------- Teil-Updates ----------
+   morph() gleicht einen Bereich mit neuem HTML ab und ändert nur, was sich wirklich unterscheidet:
+   Texte, Attribute, neue oder weggefallene Elemente. Unveränderte Elemente bleiben dieselben Objekte –
+   dadurch bleiben Fokus, Cursor in Eingabefeldern, aufgeklappte <details> und Scrollstand erhalten.
+   Im echten Intranet übernimmt das das Framework (z. B. React/Vue/Livewire); hier reichen ~40 Zeilen. */
+const keyOf=n=>n.nodeType===1?(n.id||n.getAttribute('data-key')||''):'';
+const same=(a,b)=>a.nodeType===b.nodeType&&a.nodeName===b.nodeName&&keyOf(a)===keyOf(b);
+function morph(el,html){const t=document.createElement('template');t.innerHTML=html;patchKids(el,t.content)}
+function patchKids(a,b){let ac=a.firstChild,bc=b.firstChild;
+ while(bc){const nb=bc.nextSibling;
+  if(!ac)a.appendChild(bc);
+  else if(same(ac,bc)){patchNode(ac,bc);ac=ac.nextSibling}
+  else if(ac.nextSibling&&same(ac.nextSibling,bc)){const gone=ac;ac=ac.nextSibling;gone.remove();patchNode(ac,bc);ac=ac.nextSibling}
+  else a.insertBefore(bc,ac);
+  bc=nb}
+ while(ac){const n=ac.nextSibling;ac.remove();ac=n}}
+/* Attribute, die erst nach dem Zeichnen gesetzt werden (labelTables, a11y) oder vom Nutzer stammen (<details open>),
+   lässt der Abgleich stehen – labelTables() und a11y() halten sie selbst aktuell. */
+const KEEP=new Set(['data-l','aria-checked','aria-pressed','open']),KEEP_SCROLL=new Set(['tabindex','role','aria-label']);
+const keepAttr=(el,n)=>KEEP.has(n)||(n==='role'&&el.tagName==='BUTTON')||(KEEP_SCROLL.has(n)&&el.classList.contains('scroll'));
+function patchNode(a,b){
+ if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ for(const{name}of[...a.attributes])if(!b.hasAttribute(name)&&!keepAttr(a,name))a.removeAttribute(name);
+ for(const{name,value}of[...b.attributes])if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+ const focused=a===document.activeElement;
+ if(a.tagName==='TEXTAREA'){if(!focused&&a.value!==b.value)a.value=b.value;return}
+ if(a.tagName==='INPUT'){const v=b.getAttribute('value')??'';if(!focused&&a.value!==v)a.value=v;return}
+ patchKids(a,b);
+ if(a.tagName==='SELECT'){const o=b.querySelector('option[selected]');if(o&&a.value!==o.value)a.value=o.value}}
+
+/* Nach jedem Zeichnen: Tabellen fürs Handy beschriften (Spaltenname vor jedem Wert). */
+const setA=(el,n,v)=>{v=String(v);if(el.getAttribute(n)!==v)el.setAttribute(n,v)},remA=(el,n)=>{if(el.hasAttribute(n))el.removeAttribute(n)};
+function labelTables(root){for(const t of root.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);
+ for(const r of t.tBodies[0]?.rows||[]){let i=0;for(const c of r.cells){setA(c,'data-l',h[i]||'');i+=c.colSpan}}}}
+
+/* Kopf, Seitenleiste und Tab-Leiste */
+function renderChrome(act){
+ document.querySelectorAll('.roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.arg===S.role));
+ morph($('#who'),`<span style="text-align:right;line-height:1.3"><strong style="color:var(--ink)">${esc(me().name)}</strong><br>${ROLES[S.role].n} · ${esc(me().fil)}</span>${av(me(),38)}`);
+ morph($('#side'),NAV().map(([k,l,n])=>`${k==='ablaeufe'||k==='profil'?'<div class="sep"></div>':''}<a href="#${k}" ${act===k?'aria-current="page"':''}>${svg(k==='filialen'?'filialen':k)}<span class="nl">${l}</span>${n?`<span class="cnt">${n}</span>`:''}</a>`).join(''));
+ const tb=[['heute','Heute'],['aufgaben','Aufgaben',openCount()],['lexikon','Lexikon'],['bestand','Bestand']];
+ morph($('#tabs'),tb.map(([k,l,n])=>`<a href="#${k}" ${act===k?'aria-current="page"':''}>${svg(k)}${l}${n?`<span class="cnt">${n}</span>`:''}</a>`).join('')+`<button data-act="more" ${tb.some(t=>t[0]===act)?'':'aria-current="page"'}>${svg('mehr')}Mehr</button>`)}
+
+/* Seiteninhalt. fresh=true bei Seitenwechsel (alles neu), sonst nur Unterschiede abgleichen. */
+function render(fresh){const[v,arg]=view(),act=PARENT[v]||v;
+ renderChrome(act);
+ const m=$('#main'),html=(banner()+V[v](arg)+vsButton(v)).replace(/<h1(?=[\s>])/g,'<h1 tabindex="-1"');
+ if(fresh)m.innerHTML=html;else morph(m,html);
+ labelTables(m);a11y(m);setTitle(v,arg);lastView=v;save()}
+let lastView=null,focusAfter=null,focusNext=null;
+const vsButton=v=>v==='vorschlaege'?'':`<div class="row" style="border-top:1px solid var(--ln);padding-top:16px;margin-top:8px"><span class="small" style="flex:1 1 220px">Fehlt hier etwas, ist etwas unklar oder geht es besser?</span><button class="btn" data-act="vsnew" data-arg="${esc((location.hash||'#heute').slice(1))}">Vorschlag zu dieser Seite</button></div>`;
+/* Zustände, die man nicht sieht, für Bildschirmleser ergänzen */
+const TOGGLE=new Set(['dec','read','ack','shop','dev','iph','pflicht','vsf','vsplus','vsst']);
+function a11y(root){
+ for(const b of root.querySelectorAll('button')){const act=b.dataset.act;
+  if(b.classList.contains('sw')){setA(b,'role','switch')}else if(act==='chk'||act==='onbd'){setA(b,'role','checkbox');setA(b,'aria-checked',!!(b.classList.contains('d')||b.querySelector('.box.d')))}else{remA(b,'role');remA(b,'aria-checked')}
+  if(TOGGLE.has(act))setA(b,'aria-pressed',b.classList.contains('on'));else remA(b,'aria-pressed')}
+ for(const sc of root.querySelectorAll('.scroll'))if(sc.scrollWidth>sc.clientWidth+1){setA(sc,'tabindex',0);setA(sc,'role','region');setA(sc,'aria-label',(sc.closest('section')?.querySelector('h2')?.textContent||root.querySelector('h1')?.textContent||'Tabelle')+' – Tabelle, seitlich scrollbar')}
+ else{remA(sc,'tabindex');remA(sc,'role');remA(sc,'aria-label')}}
+function setTitle(v,arg){let t=v==='heute'?'Heute':($('#main h1')?.textContent.trim()||'Intranet');if(v==='lexikon'&&arg){const c=P.find(p=>p.id===arg);if(c)t=c.n+' – '+t}document.title=t+' – dampftbeidir Intranet (Prototyp)'}
+/* Kurze Ansage für Bildschirmleser, z. B. „Tipp eingereicht“ */
+function say(t){const r=$('#say');r.textContent='';setTimeout(()=>{r.textContent=t},60)}
+/* Hell/Dunkel: folgt dem Gerät, bis man selbst umschaltet */
+const mqLight=matchMedia('(prefers-color-scheme: light)');
+const hostTheme=document.documentElement.dataset.theme; // z. B. von claude.ai gesetzt, wenn der Prototyp dort geteilt wird
+const isLight=()=>S.theme?S.theme==='light':hostTheme?hostTheme==='light':mqLight.matches;
+function applySize(){document.documentElement.classList.toggle('big',me().size==='big')}
+function applyTheme(){const t=S.theme||hostTheme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;$('#theme').setAttribute('aria-pressed',isLight())}
+function banner(){if(!S.ib||location.hash==='#einfuehrung')return'';const d=DEV[detDev];
+ return `<div class="ib" role="region" aria-label="App installieren"><span class="ic">dbd</span><span style="flex:1 1 240px;font-size:15px"><strong>Intranet als App</strong> <span class="small">– eigenes Symbol auf ${d[0].split(' ')[0]==='Windows-PC'?'dem PC':'deinem Gerät'}, ein Tipp und du bist drin.</span></span><button class="btn p" data-act="ov" data-arg="inst">So geht's</button><button class="btn" data-act="ib">Später</button></div>`}
+const OV={pw:['Passwort ändern',['Altes Passwort eingeben.','Neues Passwort zweimal eingeben – mindestens 10 Zeichen.','Speichern. Du bleibst auf diesem Gerät angemeldet.']],tfa:['Zwei-Faktor-Anmeldung',['Authenticator-App auf dem Handy öffnen (z. B. die eingebaute Passwort-App).','QR-Code scannen, der hier im echten Intranet erscheint.','Den 6-stelligen Code eingeben – fertig.']],logout:['Auf anderen Geräten abmelden',['Alle anderen Sitzungen werden beendet.','Auf diesem Gerät bleibst du angemeldet.','Nutze das, wenn du ein Handy verloren hast.']],etik:['Etiketten drucken',['Öffne in JTL „Artikel → Etiketten drucken“ (Weg im echten System eintragen).','Wähle die Vorlage „Regal klein“.','Leg die Etiketten in den Drucker an der Kasse und drucke.']],inst:null,more:null};
+function overlay(k){let t,body;if(k==='more'){t='Mehr';const[cv]=view(),ca=PARENT[cv]||cv;body=`<nav aria-label="Weitere Bereiche" style="display:flex;flex-direction:column;gap:2px">${NAV().filter(n=>!['heute','aufgaben','lexikon','bestand'].includes(n[0])).map(([h,l,n])=>`<a class="mrow" href="#${h}" data-act="close" ${ca===h?'aria-current="page"':''}><span class="mi">${svg(h)}</span><span style="flex:1">${l}</span>${n?`<span class="cnt">${n}</span>`:''}<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`).join('')}</nav><p class="small" style="margin:8px 8px 0">${ROLES[S.role].n} · ${ROLES[S.role].who}</p>`}else if(k==='inst'){const d=DEV[detDev];t='Als App installieren – '+d[0];body=`<ol class="steps">${d[1].map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p class="small" style="margin:0">${d[2]}</p>`}else{const o=OV[k];t=o[0];body=`<ol class="steps">${o[1].map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`}
+ ovOpener=document.activeElement;
+ $('#ov').innerHTML=`<div class="ov ${k==='more'?'sheet':''}" data-act="close"><div class="card" role="dialog" aria-modal="true" aria-labelledby="ov-t">${k==='more'?'<div class="grab" aria-hidden="true"></div>':''}<div class="row"><h2 id="ov-t" style="flex:1">${t}</h2><button class="btn" data-act="close">Schließen</button></div>${body}</div></div>`;
+ for(const el of document.querySelectorAll('.skip,body>header,.shell,.tabs'))el.inert=true;
+ $('#ov').querySelector('.card .btn').focus()}
+let ovOpener=null;
+function closeOverlay(restore){if(!$('#ov').innerHTML)return;$('#ov').innerHTML='';for(const el of document.querySelectorAll('.skip,body>header,.shell,.tabs'))el.inert=false;
+ if(restore&&ovOpener&&document.contains(ovOpener))ovOpener.focus();ovOpener=null}
+
+const A={
+ role:k=>{S.role=k;say('Ansicht: '+ROLES[k].n)},chk:k=>{S.chk[k]=!S.chk[k]},allp:()=>{PRICES.forEach((p,i)=>S.chk['p'+i]=1);say('Alle 7 Preise abgehakt')},
+ dec:a=>{const[i,v]=a.split(':');S.dec[i]=S.dec[i]===v?undefined:v},read:i=>{S.read[i]=!S.read[i]},
+ pflicht:i=>{S.pflicht[i]=!S.pflicht[i]},rel:i=>{S.rel[i]=true},
+ edit:i=>{S.editing=i;focusAfter='#e-short'},ecancel:()=>{S.tmpImg=null;S.editing=null;focusAfter='[data-act=edit]'},
+ esend:i=>{const v=k=>($('#e-'+k)||{}).value||'',d={short:v('short').trim(),who:v('who').trim(),args:parse(v('args')),obj:parse(v('obj'))};
+  const w=$('#e-warn');if(!d.short||!d.args.length){w.innerHTML='<div class="note" role="alert" style="--c:var(--bd)">Bitte mindestens den Satz und ein Argument eintragen.</div>';return 1}
+  if(HEALTH.test(d.short+d.who+lines(d.args)+lines(d.obj))){w.innerHTML='<div class="note" role="alert" style="--c:var(--bd)"><strong>Bitte umformulieren:</strong> Der Text klingt nach einem Gesundheitsversprechen (z. B. „gesund“, „harmlos“, „aufhören“). Das dürfen wir nicht sagen.</div>';return 1}
+  const base=P.find(p=>p.id===i),ph=S.tmpImg||(S.edits[i]&&S.edits[i].photo)||(S.over[i]&&S.over[i].photo)||'';
+  if(base&&base.isNew&&!ph&&!base.img){w.innerHTML='<div class="note" role="alert" style="--c:var(--bd)"><strong>Bild fehlt:</strong> Neue Artikel brauchen immer ein Bild, damit alle sofort sehen, was neu ist. Bitte oben ein Foto auswählen.</div>';return 1}
+  if(ph)d.photo=ph;S.tmpImg=null;
+  const today=new Date().toLocaleDateString('de-DE');
+  if(S.role==='mgr'){S.over[i]={...d,src:'Bearbeitet und veröffentlicht von Neutraubling am '+today};S.rel[i]=true;delete S.edits[i]}
+  else S.edits[i]={...d,by:'Filiale Regensburg ('+ROLES[S.role].n+')',d:today,st:'review'};S.editing=null;focusAfter='#card-title';say(S.role==='mgr'?'Karte veröffentlicht':'Karte zur Prüfung nach Neutraubling gesendet')},
+ eok:i=>{const e=S.edits[i],base=P.find(p=>p.id===i);if(base&&base.isNew&&!e.photo&&!base.img){const w=$('#r-warn');if(w)w.innerHTML='<div class="note" role="alert" style="--c:var(--bd)">Ohne Bild kann eine neue Karte nicht veröffentlicht werden. Schick sie mit Kommentar zurück.</div>';return 1}S.over[i]={short:e.short,who:e.who,args:e.args,obj:e.obj,...(e.photo?{photo:e.photo}:{}),src:'Geschrieben von '+e.by+', geprüft und veröffentlicht von Neutraubling am '+new Date().toLocaleDateString('de-DE')};S.rel[i]=true;delete S.edits[i];focusAfter='#card-title';say('Karte veröffentlicht')},
+ eback:i=>{S.edits[i].st='back';S.edits[i].note=($('#revnote')||{}).value||'';focusAfter='#card-title';say('Karte mit Kommentar an die Filiale zurückgeschickt')},
+ tip:()=>{const v=$('#tip').value.trim();if(!v){focusAfter='#tip';return}S.tips.push({p:S.sel,t:v,by:'Verkauf Regensburg',ok:false});say('Tipp eingereicht – wartet auf Freigabe in Neutraubling')},
+ tipok:i=>{S.tips[+i].ok=true;say('Tipp freigegeben')},
+ ask:()=>{const v=$('#ask').value.trim();if(!v){focusAfter='#ask';return}S.asks.unshift({t:v,f:'Regensburg',d:new Date().toLocaleDateString('de-DE')});focusAfter='#ask';say('Gemeldet: '+v)},
+ ack:v=>{S.ack=S.ack===v?'':v},pack:()=>{S.um.packed=true;S.um.got=S.um.qty;focusAfter='[data-in=umg]';say('Gepackt: '+S.um.qty+' Stück')},recv:()=>{S.um.recv=S.um.got;focusAfter='[data-act=umreset]';say(S.um.got<S.um.qty?'Abweichung gemeldet':'Eingang bestätigt')},umreset:()=>{S.um={qty:9,why:'',packed:false,recv:null,got:9}},
+ mkum:k=>{if(!S.extra.includes(k))S.extra.push(k)},cmp:id=>{S.ca=id;S.cb=id==='xlim'?'elfa':'xlim'},
+ shop:f=>{S.onb.shop=f},dev:d=>{S.onb.dev=d},onb:n=>{S.onb.step=Math.max(0,Math.min(4,S.onb.step+ +n));focusAfter='#main h1';scrollTo(0,0)},onbd:i=>{S.onb.done[i]=!S.onb.done[i]},
+ ib:()=>{S.ib=false;focusAfter='#main h1'},iph:p=>{S.ip=+p},allsub:()=>{S.allsub=!S.allsub},cat:c=>{S.cat=c;if(view()[0]!=='lexikon')location.hash='#lexikon'},ov:k=>{overlay(k);return 1},more:()=>{overlay('more');return 1},close:()=>{closeOverlay(true);return 1},
+ vsnew:h=>{S.vsDraft={...S.vsDraft,page:'#'+h,pt:document.title.split(' – dampftbeidir')[0],cat:catFor(h)};S.vsErr='';focusNext='#vs-t';location.hash='#vorschlaege';return 1},
+ vsnopage:()=>{S.vsDraft={...S.vsDraft,page:'',pt:''};focusAfter='#vs-t'},
+ vssend:()=>{const t=$('#vs-t').value.trim(),d=$('#vs-d').value.trim(),c=$('#vs-c').value;if(!t){S.vsErr='Bitte kurz schreiben, worum es geht.';focusAfter='#vs-t';return}
+  const today=new Date().toLocaleDateString('de-DE'),id='v'+Date.now();S.vs.unshift({id,cat:c,t,d,page:S.vsDraft.page,pt:S.vsDraft.pt,by:S.role==='mgr'?'Büro Neutraubling':'Filiale Regensburg ('+ROLES[S.role].n+')',date:today,st:'neu',ans:'',plus:0,mine:true,log:[[today,'eingereicht']]});
+  S.vsDraft={cat:c,t:'',d:'',page:'',pt:''};S.vsErr='';S.vsf='';focusAfter=`[data-key="vs-${id}"] h3`;say('Vorschlag gesendet. Alle können ihn sehen, das Büro antwortet.')},
+ vsplus:id=>{const v=S.vs.find(x=>x.id===id);if(v)v.plus1=!v.plus1},
+ vsf:k=>{S.vsf=k||''},
+ vsst:a=>{const[id,k]=a.split(':'),v=S.vs.find(x=>x.id===id);if(!v)return;const el=$('#vsa-'+id),ans=(el?el.value:S.vsAns[id]??v.ans).trim();
+  if(k==='abgelehnt'&&!ans){S.vsErrId=id;focusAfter='#vsa-'+id;return}
+  S.vsErrId='';v.st=k;v.ans=ans;delete S.vsAns[id];v.log.push([new Date().toLocaleDateString('de-DE'),VST[k][0]+' (Büro)']);say('Status: '+VST[k][0])},
+ skip:()=>{($('#main h1')||$('#main')).focus();return 1},
+ ptog:k=>{const p=me();p[k]=!p[k];say('Gespeichert')},pnoti:k=>{const p=me();p.noti[k]=!p.noti[k];say('Gespeichert')},pskill:k=>{const p=me(),i=p.skills.indexOf(k);if(i<0)p.skills.push(k);else p.skills.splice(i,1);say('Gespeichert')},pday:d=>{const p=me(),i=p.days.indexOf(d);if(i<0)p.days.push(d);else p.days.splice(i,1);p.days.sort((a,b)=>DAYS.indexOf(a)-DAYS.indexOf(b));say('Gespeichert')},palso:f=>{const p=me(),i=p.also.indexOf(f);if(i<0)p.also.push(f);else p.also.splice(i,1);say('Gespeichert')},pnophoto:()=>{me().photo='';say('Foto entfernt')},ptheme:v=>{S.theme=v||null;applyTheme();say('Design geändert')},psize:v=>{me().size=v;applySize();say(v==='big'?'Große Schrift':'Normale Schrift')},
+ theme:()=>{S.theme=isLight()?'dark':'light';applyTheme();save();say(isLight()?'Helles Design':'Dunkles Design');return 1}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!b.dataset.act)return;if(b.classList.contains('ov')&&e.target!==b)return;const f=A[b.dataset.act];if(!f)return;
+ if(b.tagName!=='A'||b.dataset.act==='skip')e.preventDefault();
+ focusAfter=null;const keep=f(b.dataset.arg);if(keep)return;
+ render(b.dataset.act==='role'); // Rollenwechsel tauscht den ganzen Inhalt: frisch zeichnen ist hier schneller
+ if(focusAfter){const el=$(focusAfter);if(el)el.focus()}
+ else if(b.tagName!=='A'&&!document.contains(b)){const again=document.querySelector(`[data-act="${b.dataset.act}"]`+(b.dataset.arg?`[data-arg="${CSS.escape(b.dataset.arg)}"]`:''));(again||$('#main h1'))?.focus()}});
+const IN={vsc:v=>{S.vsDraft.cat=v},vst:v=>{S.vsDraft.t=v},vsd:v=>{S.vsDraft.d=v},days:v=>{S.days=+v},ca:v=>{S.ca=v},cb:v=>{S.cb=v},umq:v=>{S.um.qty=Math.max(0,+v||0)},umw:v=>{S.um.why=v},umg:v=>{S.um.got=Math.max(0,+v||0)},ackQ:v=>{S.ackQ=v},ackA:v=>{S.ackA=v}};
+document.addEventListener('change',e=>{const k=e.target.dataset.in;if(!k)return;if(k.startsWith('calc:')){S.calc[k.slice(5)]=Math.max(k.endsWith('days')||k.endsWith('target')?1:0,+e.target.value||0)}else if(k.startsWith('why:'))S.why[k.slice(4)]=e.target.value;else if(k.startsWith('vsa:'))S.vsAns[k.slice(4)]=e.target.value;else if(IN[k])IN[k](e.target.value);render()});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='qs'){S.q=e.target.value;if(view()[0]==='heute'&&S.q.trim()){focusNext='#qs';location.hash='#lexikon';return}render()}else if(id==='bq'){S.bq=e.target.value;render()}else if(id==='gq'){S.gq=e.target.value;render()}else if(id==='iq'){S.iq=e.target.value;render()}});
+document.addEventListener('keydown',e=>{if(!$('#ov').innerHTML)return;
+ if(e.key==='Escape'){closeOverlay(true);return}
+ if(e.key==='Tab'){const f=[...$('#ov').querySelectorAll('a[href],button,input,select,textarea')],first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.addEventListener('change',e=>{if(e.target.id!=='e-img'||!e.target.files[0])return;const f=e.target.files[0],rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);try{S.tmpImg=cv.toDataURL('image/jpeg',.8)}catch(x){S.tmpImg=rd.result}const pv=$('#e-prev');if(pv)pv.innerHTML=picHTML({photo:S.tmpImg},'')};im.src=rd.result};rd.readAsDataURL(f)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.pin;if(!k)return;const p=me();p[k]=e.target.value;if(k==='fil')p.also=p.also.filter(f=>f!==p.fil);say('Gespeichert');render()});
+document.addEventListener('change',e=>{if(e.target.id!=='p-photo'||!e.target.files[0])return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const z=Math.min(im.width,im.height),k=Math.min(1,256/z),cv=document.createElement('canvas');cv.width=cv.height=Math.round(z*k);cv.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,cv.width,cv.height);try{me().photo=cv.toDataURL('image/jpeg',.85)}catch(x){me().photo=rd.result}say('Foto gespeichert');render()};im.src=rd.result};rd.readAsDataURL(e.target.files[0])});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.guide!==undefined){S.gopen=d.open;const l=d.querySelector('.al');if(l)l.textContent=d.open?'Zuklappen':'Anzeigen';save();return}if(!d.dataset||d.dataset.idea===undefined)return;S.iopen=S.iopen||{};S.iopen[d.dataset.idea]=d.open;const l=d.querySelector('.al');if(l)l.textContent=d.open?'Zuklappen':'Details';save()},true);
+addEventListener('hashchange',()=>{closeOverlay(false);const[v]=view(),inLex=v==='lexikon'&&lastView==='lexikon';
+ render(!inLex);
+ let el=focusNext&&$(focusNext);focusNext=null;
+ if(!el&&inLex)el=$('#card-title');
+ if(!el)el=$('#main h1')||$('#main');
+ el.focus({preventScroll:true});
+ if(el.tagName==='INPUT'){const n=el.value.length;el.setSelectionRange(n,n)}
+ if(inLex&&el.id==='card-title'&&innerWidth<=860)el.scrollIntoView({block:'start'});else if(!inLex)scrollTo(0,0)});
+mqLight.addEventListener('change',applyTheme);
+applyTheme();applySize();
+render(true);
+}
+</script>
+</body>
+</html>
